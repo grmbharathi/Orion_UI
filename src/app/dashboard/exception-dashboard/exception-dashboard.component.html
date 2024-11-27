@@ -1,0 +1,52 @@
+<div class="container-fluid" style="margin-bottom: 4px;">
+    <kendo-breadcrumb [items]="breadCrumItems"></kendo-breadcrumb>
+    <form class="k-form formClass" [formGroup]="form">
+        <div class="detail-view">
+            <div class="wrap">
+                <div class="form-input-box" style="flex: auto;">
+                    <kendo-label text="Select Site:" class="form-kendo-label"></kendo-label>
+                    <kendo-dropdownlist class="form-field" [data]="siteData" [valueField]="'id'" [textField]="'name'"
+                        [filterable]="true" formControlName="site" (selectionChange)="siteSelectionChange($event)">
+                    </kendo-dropdownlist>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="From Date:" class="form-kendo-label"></kendo-label>
+                    <kendo-datepicker [format]="format" formControlName="fromDate" [disabledDates]="disabledDates" class="datePicker">
+                    </kendo-datepicker>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="To Date:" class="form-kendo-label"></kendo-label>
+                    <kendo-datepicker [format]="format" formControlName="toDate"[disabledDates]="disabledDates" class="datePicker">
+                    </kendo-datepicker>
+                </div>
+                <button kendoButton class="footer-btn-icon" (click)="resetFilter()">Reset Filter</button>
+                <button kendoButton icon="check" class="footer-btn-icon" (click)="filterDashboard()">Apply</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<kendo-tabstrip>
+    <kendo-tabstrip-tab title="Capacity Exception" [selected]="true">
+      <ng-template kendoTabContent>
+        
+        <app-capacity-exception-widget 
+          [id]="id"
+          [fromDate]="fromDate" 
+          [toDate]="toDate">
+        </app-capacity-exception-widget>
+      </ng-template>
+    </kendo-tabstrip-tab>
+    <kendo-tabstrip-tab title="Vehicle Monthly Comsumption" >
+      <ng-template kendoTabContent>
+        
+        <app-vehicle-month-aggregate 
+          [id]="id"
+          [fromDate]="fromDate" 
+          [toDate]="toDate">
+        </app-vehicle-month-aggregate>
+
+      </ng-template>
+    </kendo-tabstrip-tab>
+  </kendo-tabstrip>
+

@@ -1,0 +1,45 @@
+<kendo-drawer-container class="{{drawerSize}}">
+  <span>
+    <div class="menu-btn-div">
+      <span class="k-icon k-i-menu menu-icon" (click)="drawer.toggle();menuToggleResize()"></span>
+      <span *ngIf="drawerExpanded" class="drawer_expand" ></span>
+    </div>
+
+    <kendo-drawer #drawer [items]="drawerItems" mode="push" [mini]="true" [miniWidth]="80" [width]="200"
+      [(expanded)]="drawerExpanded" [autoCollapse]="false" (select)="onSelect($event)" [isItemExpanded]="isItemExpanded">
+      <ng-template kendoDrawerItemTemplate let-item>
+        <div class="k-level-{{ item.level }}">
+          <span class="k-icon {{ item.icon }} drawerIcon" title="{{ item.title }}"></span>
+          <span *ngIf="drawerExpanded" class="drawer_expand">{{ item.title }}</span>
+        </div>
+        <span *ngIf="drawerExpanded" style="display: contents;">
+          <span *ngIf="item.expanded && item.parent" class="k-icon k-i-arrow-chevron-down"
+            style="margin-left: auto;"></span>
+          <span *ngIf="!item.expanded && item.parent" class="k-icon k-i-arrow-chevron-right arrow-left"
+            style="margin-left: auto"></span>
+        </span>
+      </ng-template>
+
+      <ng-template kendoDrawerFooterTemplate style="vertical-align: bottom;">
+        <div style="text-align: center; ">
+          <hr>
+          <div class="k-hbox" [ngClass]="{ 'open': drawerExpanded}">
+              <kendo-dropdownbutton [data]="profileNavRoutes" icon="user">
+                    <ng-template kendoDropDownButtonItemTemplate let-dataItem>
+                        <div (click)="navigate(dataItem)">
+                        <span class="k-icon k-i-{{ dataItem.icon }}"></span>
+                        <span class="data_item_text">{{ dataItem.text }}</span>
+                        </div>
+                    </ng-template>
+              </kendo-dropdownbutton>
+            <div *ngIf="drawerExpanded" class="k-hbox">{{ user?.firstName}}</div>
+          </div>
+        </div>
+      </ng-template>
+
+    </kendo-drawer>
+  </span>
+  <kendo-drawer-content [ngClass]="{'kendo__drawer__size' : isClassSet == 'displayBlock', 'kendo__drawer__resize': isMenuToggle}">
+    <router-outlet></router-outlet>
+  </kendo-drawer-content>
+</kendo-drawer-container>

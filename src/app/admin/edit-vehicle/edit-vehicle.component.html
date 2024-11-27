@@ -1,0 +1,150 @@
+<div class="container">
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+    <form class="k-form formClass" [formGroup]="form">
+    <div class="content-detail-view">
+            <div class="form-container">
+                <div class="form-column-container">
+
+                    <div class="form-input-box">
+                        <kendo-label text="Equnr:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="equnr" required>
+                            </kendo-textbox>
+                            <kendo-formerror>Error: Equnr is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+
+                    <div class="form-input-box">
+                        <kendo-label text="Description:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="description" required>
+                            </kendo-textbox>
+                            <kendo-formerror>Error: Description is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+
+                    <div class="form-input-box">
+                        <kendo-label text="Fleet Name:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="fleetName" required>
+                            </kendo-textbox>
+                            <kendo-formerror>Error: Fleet Name is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+
+                    <div class="form-input-box">
+                        <kendo-label text="License Number:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="licenseNo" required>
+                            </kendo-textbox>
+                            <kendo-formerror>Error: License Number is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+
+                    <div class="form-input-box">
+                        <kendo-label text="Tank Capacity:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="tankCapacity" required>
+                            </kendo-textbox>
+                            <kendo-formerror>Error: Tank Capacity is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                </div> 
+
+                <div class="form-column-container">
+                
+                    <div class="form-input-box">
+                        <kendo-label text="Manufacturer Name:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                        <kendo-dropdownlist class="form-field"
+                        [data]="manufacturerD"
+                        [valueField]="'id'"
+                        [textField]="'name'"
+                        [filterable]="true"
+                        (selectionChange)="manufacturerSelectionChange($event)"
+                        formControlName="manufacturer"
+                        (filterChange)="handleFilterForManufacturer($event)"
+                        ></kendo-dropdownlist>
+                            <kendo-formerror>Error: Manufacturer Name is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Model Name:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                        <kendo-dropdownlist class="form-field"
+                        [data]="modelD"
+                        [valueField]="'id'"
+                        [textField]="'name'"
+                        [filterable]="true"
+                        (selectionChange)="modelSelectionChange($event)"
+                        formControlName="model"
+                        (filterChange)="handleFilterForModel($event)"
+                        ></kendo-dropdownlist>
+                            <kendo-formerror>Error: Model Name is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Site Name:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                        <kendo-dropdownlist class="form-field"
+                        [data]="siteD"
+                        [valueField]="'id'"
+                        [textField]="'name'"
+                        [filterable]="true"
+                        (selectionChange)="siteSelectionChange($event)"
+                        formControlName="site"
+                        (filterChange)="handleFilterForSite($event)"
+                        ></kendo-dropdownlist>
+                            <kendo-formerror>Error: Site Name is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Status:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-switch
+                                [style.marginBottom.px]="10"
+                                (valueChange)="onChange($event)"
+                                formControlName="status"
+                                required
+                                ></kendo-switch>
+                            <kendo-formerror>Error: Status is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                </div>
+            </div>
+    </div>
+</form>
+    <div class="container">
+</div>
+<div class="wrap" *ngIf="loading">
+    <div class="example-item">
+        <div class="k-block">
+            <kendo-loader></kendo-loader>
+        </div>
+    </div>
+</div>
+    <div class="form-footer-div">
+        <div class="button-div">
+            <button kendoButton icon="cancel" routerLink="/admin/vehicles" class="footer-btn-icon">Cancel</button>
+            <button kendoButton icon="check" class="footer-btn-icon" (click)="editVehicle()">Save</button>
+        </div>
+    </div>      
+</div>

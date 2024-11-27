@@ -1,0 +1,44 @@
+<kendo-chart style="height: 100%;">
+  <kendo-chart-title text="Diesel Consumption Bowser wise"></kendo-chart-title>
+  <kendo-chart-legend position="bottom" orientation="horizontal">
+  </kendo-chart-legend>
+
+  <kendo-chart-category-axis>
+  <kendo-chart-category-axis-item
+    [categories]="categories"
+    [title]="{ text: 'Bowsers' }">
+
+    <kendo-chart-category-axis-item-labels [rotation]="-45">
+    </kendo-chart-category-axis-item-labels>
+
+  </kendo-chart-category-axis-item>
+  </kendo-chart-category-axis>
+  <kendo-chart-value-axis>
+    <kendo-chart-value-axis-item  >
+      <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
+    </kendo-chart-value-axis-item>
+  </kendo-chart-value-axis>
+  <kendo-chart-series>
+    <kendo-chart-series-item *ngFor='let item of series'
+      type='column'
+      [spacing]="0.25"
+      [data]='item.data' [name]='item.name'>
+    </kendo-chart-series-item>
+  </kendo-chart-series>
+
+  <kendo-chart-tooltip [shared]="true">
+    <ng-template
+      kendoChartSharedTooltipTemplate
+      let-category="category"
+      let-points="points"
+    >
+      <div *ngFor="let point of points">
+        {{ point.series.name }} : {{ point.value }}
+      </div>
+      <div >
+        Estimated Stock : {{ (points[0].value -  points[1].value) | number : '1.2-2'}}
+      </div>
+    </ng-template>
+  </kendo-chart-tooltip>
+  </kendo-chart>
+  

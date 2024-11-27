@@ -1,0 +1,13 @@
+
+<div style="width: 100%;">
+    <div style="width: 100%; display: flex; gap:16px; flex-direction: row; align-items: center; justify-content: center;">
+        <h6>Dispensed (K Ltrs)</h6>
+    </div>
+    <kendo-grid [data]="data">
+        <kendo-grid-column field="series" title="" [headerStyle]="{ 'background-color': '#ddd', color:'#fff'}"> </kendo-grid-column>
+        <kendo-grid-column field="w" title="W28" [headerStyle]="{ 'background-color': '#ddd', color:'#000' }"> </kendo-grid-column>
+        <kendo-grid-column field="m" title="Jul" [headerStyle]="{ 'background-color': '#ddd', color:'#000' }"> </kendo-grid-column>
+        <kendo-grid-column field="q" title="Qtr" [headerStyle]="{ 'background-color': '#ddd', color:'#000' }"> </kendo-grid-column>
+        <kendo-grid-column field="fy" title="FY" [headerStyle]="{ 'background-color': '#ddd', color:'#000' }"> </kendo-grid-column>
+    </kendo-grid>
+</div>

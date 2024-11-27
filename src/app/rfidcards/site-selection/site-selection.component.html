@@ -1,0 +1,41 @@
+
+<kendo-dialog title="Select Site" *ngIf="open" (close)="closeSiteDialog()"  [minWidth]="250" [width]="450">
+    <kendo-grid [data]="gridView" [scrollable]="'scrollable'" [height]="475" [pageSize]="size" 
+    [skip]="skip" [pageable]="true" (pageChange)="pageChange($event)"
+    [sortable]="true" (sortChange)="sortChange($event)" [loading]="loading"
+    filterable="menu" [filter]="filter" (filterChange)="filterChange($event)"
+    [selectable]="selectableSettings"
+    (selectionChange)="selectionChangeForSite($event)">
+
+        <ng-template kendoGridToolbarTemplate>
+            <div class="k-textbox k-grid-search k-display-flex search-header">
+                <span class="k-input-icon">
+                    <span class="k-icon k-i-search"></span>
+                    <i class="fa fa-angle-double-up"></i>
+                </span>
+                <kendo-textbox autocomplete="off" #siteSearchInput placeholder="Search..." title="Search..."
+                    class="search-input txtSearchString"></kendo-textbox>
+            </div>
+        </ng-template>
+        <kendo-grid-checkbox-column [width]="5"></kendo-grid-checkbox-column>
+        <kendo-grid-column field="name" title="Name" [width]="30">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
+                let-filterService="filterService">
+                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-string-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+    </kendo-grid>
+    <kendo-dialog-actions>
+        <div class="dialog-action-btn">
+            <div class="btn-div">
+                <button kendoButton icon="cancel" (click)="onCancel()" class="btn-icon">Cancel</button>
+                <button kendoButton icon="check" (click)="closeSiteDialog()" class="btn-icon">Update</button>
+            </div>
+        </div>
+    </kendo-dialog-actions>
+</kendo-dialog>

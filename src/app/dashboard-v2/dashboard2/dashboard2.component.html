@@ -1,0 +1,66 @@
+<div>
+    <div class="dashboard-filter-container ">
+        <kendo-formfield style="width: 15%;">
+            <kendo-label text="Site:">
+                <kendo-multiselect [data]="sites" [textField]="'name'" [valueField]="'id'"
+                                   [(ngModel)]="selectedSites"></kendo-multiselect>
+            </kendo-label>
+        </kendo-formfield>
+        <kendo-formfield style="width: 15%;">
+            <kendo-label text="Bowsers:">
+                <kendo-multiselect #stationsSelectField
+                                   [textField]="'name'" [valueField]="'id'"
+                                   [data]="stations" [ngModel]="selectedStations"></kendo-multiselect>
+            </kendo-label>
+        </kendo-formfield>
+        <kendo-formfield style="width: 15%;">
+            <kendo-label text="Material:">
+                <kendo-multiselect #materials [data]="materialTypes" [ngModel]="selectedMaterials"></kendo-multiselect>
+            </kendo-label>
+        </kendo-formfield>
+        <kendo-daterange>
+            <kendo-floatinglabel style="width: 110px;" text="Start">
+                <kendo-dateinput style="width: 110px;" kendoDateRangeStartInput format="dd/MM/yyyy"
+                                 [(value)]="range.start" [max]="maxDate"></kendo-dateinput>
+            </kendo-floatinglabel>
+            <kendo-floatinglabel style="width: 110px;" text="End">
+                <kendo-dateinput style="width: 110px;" kendoDateRangeEndInput format="dd/MM/yyyy" [(value)]="range.end"
+                                 [max]="maxDate"></kendo-dateinput>
+            </kendo-floatinglabel>
+
+
+        </kendo-daterange>
+
+        <div style="padding:18px;">
+            <button kendoButton icon="search" class="footer-btn-icon" style="margin-bottom: 8px;"
+                    (click)="onApply()" title="Apply"></button>
+        </div>
+    </div>
+    <div style="text-align: right;"> * Numbers in KLtr</div>
+</div>
+<div class="dashboard-panel">
+    <kendo-tilelayout style="gap: 2px; padding: 0px;" [columns]="8" [rowHeight]="90" [resizable]="true"
+                      [reorderable]="true">
+        <kendo-tilelayout-item [col]="1" [row]="1" [colSpan]="3" [rowSpan]="5">
+            <kendo-tilelayout-item-body>
+                <app-equipment-type-monthly-widget
+                        [id]=undefined [fromDate]="fromDate"
+                        [toDate]="toDate"
+                        [stations]="selectedStations"
+                        [equipmentTypes]="selectedEquipmentTypes"
+                        [materials]="selectedMaterials"></app-equipment-type-monthly-widget>
+            </kendo-tilelayout-item-body>
+        </kendo-tilelayout-item>
+        <kendo-tilelayout-item [col]="4" [row]="1" [colSpan]="5" [rowSpan]="5">
+            <kendo-tilelayout-item-body>
+                <app-assets-rank-widget [id]=undefined
+                                        [fromDate]="fromDate"
+                                        [toDate]="toDate"
+                                        [stations]="selectedStations"
+                                        [equipmentTypes]="selectedEquipmentTypes"
+                                        [materials]="selectedMaterials"></app-assets-rank-widget>
+            </kendo-tilelayout-item-body>
+        </kendo-tilelayout-item>
+    </kendo-tilelayout>
+</div>
+

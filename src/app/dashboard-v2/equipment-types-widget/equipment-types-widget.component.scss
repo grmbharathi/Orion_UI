@@ -1,0 +1,26 @@
+.popup {
+  position: fixed; 
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  overflow-y: auto; 
+}
+.popup.visible {
+  display: flex;
+}
+
+.popup-content {
+  max-height: 80vh; 
+  background-color: rgb(28, 27, 27);
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden; 
+  color:white;
+}

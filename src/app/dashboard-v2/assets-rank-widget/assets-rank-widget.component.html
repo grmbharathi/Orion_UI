@@ -1,0 +1,35 @@
+<kendo-chart >
+    <kendo-chart-title text="Top 5 Assets (Ranked by Consumption)"></kendo-chart-title>
+
+    <kendo-chart-series>
+      <kendo-chart-series-item
+        type="heatmap"
+        [data]="data"
+        [color]="color"
+        xField="label1"
+        yField="label"
+        valueField="value"
+        
+        [markers]="{  border: { width: 1 } }"
+      >
+      <kendo-chart-series-item-tooltip >
+        <ng-template let-value="dataItem"  kendoChartSeriesTooltipTemplate >
+          <div>{{ value.label }}</div>
+          <div>{{ value.label2 }}</div>
+          <div>{{ value.value }} Ltrs</div>
+        </ng-template>
+      </kendo-chart-series-item-tooltip>
+
+        <kendo-chart-series-item-labels 
+        [visible]="true" 
+        style="font-size: x-small;"
+        [content]="valueLabel"
+        >
+        </kendo-chart-series-item-labels>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+    <kendo-chart-x-axis>
+      <kendo-chart-x-axis-item [labels]="{ rotation: 'auto' }">
+      </kendo-chart-x-axis-item>
+    </kendo-chart-x-axis>
+  </kendo-chart>

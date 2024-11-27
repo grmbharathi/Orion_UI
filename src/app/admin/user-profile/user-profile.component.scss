@@ -1,0 +1,175 @@
+:host {
+    & .container {
+        background: #ffffff;
+        display: block;
+        padding: 10px 0px;
+        margin: 0px 30px 0px 30px;
+
+        & .k-form {
+            padding: 0px 20px 15px 20px;
+            width: 100%;
+
+            & .form-div {
+                background: #f7f4f2;
+                display: flex;
+                width: 100%;
+                margin: 0px 0px 22px 0px;
+                padding: 5px 5px 10px 5px;
+
+                & .input-container {
+                    display: block;
+                    flex: 1;
+
+                    & .input-box {
+                        display: flex;
+                        padding: 10px;
+
+                        & .input-label {
+                            flex: 1;
+                            padding-top: 4px;
+                        }
+
+                        & .label-div {
+                            flex: 0.5;
+                        }
+                        & .btn-icon {
+                            color: white;
+                            background-color: #4fa7d5;
+                            flex: 1;
+                            margin-inline: 40px;
+                        }
+
+                        & .form-field {
+                            flex: 2;
+                            padding: 0px 20px 0px 0px;
+                            margin-top: 0px;
+
+                            & .text-box {
+                                background-color: white;
+                            }
+                        }
+                    }
+                }
+            }
+
+            & .action-btn-div {
+                display: flex;
+                width: 98%;
+                background: #f7f4f2;
+                padding: 15px;
+                justify-content: flex-end;
+
+                & .btn-div {
+                    display: flex;
+
+                    & .btn-icon {
+                        color: white;
+                        background-color: #e21d3e;
+                        margin-right: 20px;
+                    }
+                }
+            }
+        }
+    }
+}
+
+.img-circle{
+    border-radius: 50%;
+}
+.form-column-container {
+    display: block;
+    flex: 1;
+
+    .form-input-box {
+        display: flex;
+        padding: 10px;
+
+        .form-kendo-label {
+            align-items: flex-start;
+            font-weight: bold;
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .form-btn-icon {
+            color: white;
+            background-color: #4fa7d5;
+            flex: 2;
+            width: 100%;
+        }
+
+        .form-field {
+            flex: 2;
+            padding: 0px 0px 0px 0px;
+            margin-top: 0px;
+
+            .form-text-box {
+                background-color: white;
+            }
+        }
+    }
+}
+.formClass{
+    height: 525px; overflow-y: auto; overflow-x: hidden;
+}
+.content-detail-view {
+    margin-bottom:1px;
+}
+.formClass{
+    height: 525px; overflow-y: auto; overflow-x: hidden;
+}
+.page-header{
+    margin:0px 8px; font-size: 20px;
+}
+.form-footer-div {
+    display: flex;
+    width: 100%;
+    background: #f7f4f2;
+    padding: 15px;
+    justify-content: flex-start;
+    margin: 10px 10px 10px 0px;
+
+    .button-div {
+        display: flex;
+    }
+
+    .footer-btn-icon {
+        color: white;
+        background-color: #e21d3e;
+        margin-right: 20px;
+    }
+}
+
+.searchInput {
+    height: 25px !important;
+    text-indent: 0px;
+    width: 95%;
+    border-radius: 3px;
+    color: #3d3d3c;
+}
+.btn-icon {
+    color: white;
+    background-color: #e21d3e;
+    margin-right: 20px;
+}
+
+.treeview-alert {
+    text-align: center;
+    padding: 8px 0px 0px 0px;
+    font-size: 15px;
+}
+
+.wrap {
+    margin-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    width: 100px;
+  }
+
+.user-icon {
+    font-size: 90px;
+    border: 10px solid lightgray;
+    border-radius: 50%;
+    padding: 60px;
+    color: lightgray;
+}

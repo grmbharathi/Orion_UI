@@ -1,0 +1,44 @@
+<div class="container-fluid">
+    <kendo-breadcrumb [items]="breadCrumItems"></kendo-breadcrumb>
+    <form class="k-form formClass" [formGroup]="form">
+        <div class="detail-view">
+            <div class="wrap">
+                <div class="form-input-box" style="flex: auto;">
+                    <kendo-label text="Select Site:" class="form-kendo-label"></kendo-label>
+                    <kendo-dropdownlist class="form-field" [data]="siteData" [valueField]="'id'" [textField]="'name'"
+                        [filterable]="true" formControlName="site" (selectionChange)="siteSelectionChange($event)">
+                    </kendo-dropdownlist>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="From Date:" class="form-kendo-label"></kendo-label>
+                    <kendo-datepicker [format]="format" formControlName="fromDate" [disabledDates]="disabledDates" class="datePicker">
+                    </kendo-datepicker>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="To Date:" class="form-kendo-label"></kendo-label>
+                    <kendo-datepicker [format]="format" formControlName="toDate" [disabledDates]="disabledDates" class="datePicker">
+                    </kendo-datepicker>
+                </div>
+                <button kendoButton class="footer-btn-icon" (click)="resetFilter()">Reset Filter</button>
+                <button kendoButton icon="check" class="footer-btn-icon" (click)="filterDashboard()">Apply</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div style="height: 65vh;overflow-x: hidden;overflow-y: auto;">
+    <gridster [options]="options">
+        
+        <!-- RFID Table Widgets -->
+        <gridster-item [item]="dashboard[0]">
+            <app-rfid-reconcilation-table-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate" [loggedInuserSiteIdStrig]="loggedInuserSiteIdStrig">
+            </app-rfid-reconcilation-table-widget>
+        </gridster-item>
+        <gridster-item [item]="dashboard[1]">
+            <app-rfid-for-approval-table-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate" [loggedInuserSiteIdStrig]="loggedInuserSiteIdStrig"></app-rfid-for-approval-table-widget>
+        </gridster-item>
+        <gridster-item [item]="dashboard[2]">
+            <app-rfid-for-authorisation-table-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate" [loggedInuserSiteIdStrig]="loggedInuserSiteIdStrig"></app-rfid-for-authorisation-table-widget>
+        </gridster-item>
+    </gridster>
+</div>

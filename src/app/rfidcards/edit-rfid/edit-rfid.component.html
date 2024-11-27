@@ -1,0 +1,146 @@
+<div class="container-fluid" #appendTo>
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+
+    <form class="k-form formClass" [formGroup]="form">
+        <div class="content-detail-view">
+            <div class="form-container">
+                <div class="form-column-container">
+                    <div class="form-input-box">
+                        <kendo-label text="Site:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="selectedRFID?.site?.name">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Assets Id:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true"
+                            [value]="selectedRFID?.vehicle?.description">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Vehicle Manufacturer:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true"
+                            [value]="selectedRFID?.vehicle?.manufacturer?.name">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Vehicle Models:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true"
+                            [value]="selectedRFID?.vehicle?.model?.name">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Fleet Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="selectedRFID?.vehicle?.fleetName">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Certified Tank Capacity:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="tankCapacity" class="form-text-box" required>
+                            </kendo-textbox>
+                            <kendo-formerror>Error: Tank Capacity is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Release Date:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-datepicker [format]="format" formControlName="releaseDate" class="datePicker"></kendo-datepicker>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Expiry Date:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-datepicker [format]="format" formControlName="expiryDate" class="datePicker">
+                        </kendo-datepicker>
+                    </div>
+                    
+                </div>
+                <div class="form-column-container">
+                    <div class="form-input-box">
+                        <kendo-label text="Request For:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-dropdownlist class="form-field" [data]="requestForRFID" [valueField]="'id'"
+                            [textField]="'name'" (selectionChange)="selectionRequestForRFID($event)"
+                            formControlName="requestFor" 
+                            [valuePrimitive]="true">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div class="form-input-box" *ngIf="!newRequestForRFID">
+                        <kendo-label text="Old RFID Tag No:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="oldRfidTagNo" class="form-text-box" required></kendo-textbox>
+                            <kendo-formerror>Error: 19 digit Tag Number is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="RFID Tag No:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-formfield class="form-field">
+                            <kendo-textbox formControlName="rfidTagNo" class="form-text-box" required></kendo-textbox>
+                            <kendo-formerror>Error: 19 digit Tag Number is required</kendo-formerror>
+                        </kendo-formfield>
+                    </div>
+                    <div class="form-input-box" *ngIf="!newRequestForRFID">
+                        <kendo-label text="Block Date:" class="form-kendo-label">
+                            <span class="required-icon">&#42;</span>
+                        </kendo-label>
+                        <kendo-datepicker [format]="format" formControlName="blockDate" class="datePicker"></kendo-datepicker>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Card Layout:" class="form-kendo-label"></kendo-label>
+                    
+                        <kendo-dropdownlist class="form-field" [data]="cardLayoutD" 
+                            [value] = "selectedRFID?.cardLayout"
+                            [valueField]="'id'"
+                            [textField]="'description'" [filterable]="true"
+                            (selectionChange)="cardLayoutselectionChange($event)"
+                            (filterChange)="handleFilterForCardLayout($event)">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Card Customer:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [value]="selectedRFID?.cardLayout?.customer"></kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Card Number:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [value]="selectedRFID?.cardLayout?.number"></kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Card System:" class="form-kendo-label"></kendo-label>
+                        <kendo-dropdownlist class="form-field" [data]="cardSystemD" 
+                            [value] = "selectedRFID?.cardSystem"
+                            [valueField]="'id'"
+                            [textField]="'name'" [filterable]="true" (selectionChange)="selectionChange($event)"
+                            (filterChange)="handleFilterForCardSystem($event)">
+                        </kendo-dropdownlist>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </form>
+    <div class="wrap" *ngIf="loading">
+        <div class="example-item">
+            <div class="k-block">
+                <kendo-loader></kendo-loader>
+            </div>
+        </div>
+    </div>
+    <div class="form-footer-div">
+        <div class="button-div">
+            <button kendoButton icon="cancel" routerLink="/cards" class="footer-btn-icon">Cancel</button>
+            <button kendoButton icon="check" class="footer-btn-icon" (click)="editRFID()">Save</button>
+        </div>
+    </div>
+</div>

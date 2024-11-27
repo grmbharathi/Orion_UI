@@ -1,0 +1,87 @@
+<!--
+  <kendo-chart>
+    <kendo-chart-title text="Site's 3 Month Consumption"></kendo-chart-title>
+    <kendo-chart-category-axis>
+      <kendo-chart-category-axis-item
+        [categories]="['Oct-22', 'Nov-22', 'Dec-22']"
+        [title]="{ text: 'Months' }"
+      >
+      </kendo-chart-category-axis-item>
+    </kendo-chart-category-axis>
+    <kendo-chart-series>
+      <kendo-chart-series-item
+        type="line" name="RA Mines"
+        [data]="[2019192, 1952365.47, 2218670.32]"
+      >
+
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+      <kendo-chart-series-item
+      type="line" name="Kayad Mines"
+      [data]="[161962.59, 178375.75, 191947.58]"
+      >
+      <kendo-chart-series-item-tooltip >
+      </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+      <kendo-chart-series-item 
+        type="line"  name="RD Mines"
+        [data]="[331988.48, 304761.04, 324920.47]"
+      >
+
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+      <kendo-chart-series-item
+        type="line"  name="SK Mines"
+        [data]="[1068328.29, 1024715.14, 1062370.02]"
+      >
+
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+      <kendo-chart-series-item
+        type="line" name="Zawar Mines"
+        [data]="[1966419.14, 2002356.18, 2041736.76]"
+      >
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+  </kendo-chart>
+-->
+
+
+<kendo-chart style="height: 100%;">
+  <kendo-chart-title text="Site's 6 Month Consumption"></kendo-chart-title>
+  <kendo-chart-legend position="bottom" orientation="horizontal">
+  </kendo-chart-legend>
+
+  <kendo-chart-category-axis>
+    <kendo-chart-category-axis-item
+      [categories]="gData.categories"
+      >
+
+      <kendo-chart-category-axis-item-labels  [rotation]="-45">
+      </kendo-chart-category-axis-item-labels>
+
+    </kendo-chart-category-axis-item>
+  </kendo-chart-category-axis>
+
+  <kendo-chart-value-axis>
+    <kendo-chart-value-axis-item  >
+      <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
+    </kendo-chart-value-axis-item>
+  </kendo-chart-value-axis>
+
+  <kendo-chart-series>
+    <kendo-chart-series-item *ngFor='let item of gData?.seriesData'
+      type='line' [data]='item.data' [name]='item.name'>
+
+      <kendo-chart-series-item-tooltip >
+      </kendo-chart-series-item-tooltip>
+    </kendo-chart-series-item>
+  </kendo-chart-series>
+</kendo-chart>
+
+

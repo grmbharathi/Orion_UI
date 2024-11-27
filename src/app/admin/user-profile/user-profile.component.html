@@ -1,0 +1,151 @@
+<div class="container-fluid">
+  <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+  <div class="content-detail-view formClass">
+    <div class="row">
+      <div class="col-3 text-center">
+        <span class="k-icon k-i-user user-icon"></span>
+      </div>
+      <div class="col-9">        
+        <form class="k-form k-form-horizontal" [formGroup]="form">
+          <fieldset class="k-form-fieldset">
+            <legend class="k-form-legend">My Profile</legend>
+            <div class="form-container">
+              <div class="form-column-container">
+                  <div class="form-input-box">
+                      <kendo-label text="First Name:" class="form-kendo-label"></kendo-label>
+                      <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.firstName">
+                      </kendo-textbox>
+                  </div>
+                  <div class="form-input-box">
+                      <kendo-label text="User Name:" class="form-kendo-label"></kendo-label>
+                      <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.userName">
+                      </kendo-textbox>
+                  </div>
+                  <div class="form-input-box">
+                    <kendo-label text="Role:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.role?.name">
+                    </kendo-textbox>
+                </div>
+                  <div class="form-input-box">
+                    <kendo-label text="Status:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true"  [value]="userDetails?.status">
+                    </kendo-textbox>
+                </div>
+              </div> 
+
+              <div class="form-column-container">
+                  <div class="form-input-box">
+                      <kendo-label text="Last Name:" class="form-kendo-label"></kendo-label>
+                      <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.lastName">
+                      </kendo-textbox>
+                  </div>
+                  <div class="form-input-box">
+                    <kendo-label text="Email:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.email">
+                    </kendo-textbox>
+                </div>
+                  <div class="form-input-box">
+                    <kendo-label text="Sites:" class="form-kendo-label"></kendo-label>
+                    <kendo-multiselect class="form-field"
+                        [valueField]="'id'"
+                        [textField]="'name'"
+                        formControlName="site" 
+                        [readonly]="true">
+                    </kendo-multiselect>
+                </div>
+                  
+              </div>
+          </div>  
+          <div class="content-detail-view">
+            <div class="row">
+                <h2 class="page-header">Address</h2>
+            </div>
+          
+          <div class="form-container">
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="House Number:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.houseNumber">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Address Line:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.addressLine1">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Country:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.country?.name">
+                    </kendo-textbox>
+                </div>
+                
+                <div class="form-input-box">
+                    <kendo-label text="ZipCode:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.zipCode">
+                    </kendo-textbox>
+                </div>
+            </div>
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="Street:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.street">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="City:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.city">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="State:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.state">
+                    </kendo-textbox>
+                </div>
+                
+            </div>
+        </div>   
+      </div>  
+      <div class="content-detail-view">    
+        <div class="form-container">
+          <div class="form-column-container">
+            <div class="form-input-box" *ngIf="resetPasswordButton">
+              <kendo-label text="Password:" class="form-kendo-label">
+                  <span class="required-icon">&#42;</span>
+              </kendo-label>
+              <kendo-formfield class="form-field">
+                  <input kendoTextBox type="password" formControlName="password" />
+                  <kendo-formerror>Error: Password must contain 1 special character,1 upper case , 1 numerical digit ,1 lower case character and minimum length 8</kendo-formerror>
+                  <kendo-formhint>Hint: Password must contain 1 special character,1 upper case , 1 numerical digit ,1 lower case character and minimum length 8</kendo-formhint>
+              </kendo-formfield>
+          </div>
+          </div>
+          <div class="form-column-container">
+            <div class="form-input-box" *ngIf="resetPasswordButton">
+              <kendo-label text="Confirm Password:" class="form-kendo-label">
+                  <span class="required-icon">&#42;</span>
+              </kendo-label>
+              <kendo-formfield class="form-field">
+                  <input kendoTextBox type="password" formControlName="confirmPassword" />
+                  <kendo-formerror>Error: Confirm Password is required</kendo-formerror>
+              </kendo-formfield>
+            </div>
+          </div>
+          </div>
+          <div class="k-form-buttons">
+            <button class="k-button k-primary" (click)="resetPasswordForm()" *ngIf="disabledResetPasswordButton">
+              Reset Password
+            </button>
+            <button class="k-button k-primary" (click)="resetPasswordForm()" disabled=true *ngIf="!disabledResetPasswordButton">
+              Reset Password
+            </button>
+            <button class="k-button k-primary" (click)="resetPasswordSubmit()" *ngIf="resetPasswordButton">
+              Update
+            </button>
+          </div>
+        </div>
+          </fieldset>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

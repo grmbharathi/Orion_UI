@@ -1,0 +1,61 @@
+<div class="container">
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+    <div class="content-detail-view">
+            <div class="form-container">
+                <div class="form-column-container">
+                    <div class="form-input-box">
+                        <kendo-label text="Equnr:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.equnr">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Description:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.description">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Fleet Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.fleetName">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="License Number:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.licenseNo"></kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Tank Capacity:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.tankCapacity"></kendo-textbox>
+                    </div>
+                </div> 
+
+                <div class="form-column-container">
+                   
+                    <div class="form-input-box">
+                        <kendo-label text="Manufacturer Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.manufacturer?.name">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Model Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.model?.name"></kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Site Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="vehicleRequestDetails?.site.name"></kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Status:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true"  [value]="vehicleRequestDetails?.status">
+                        </kendo-textbox>
+                    </div>
+                </div>
+            </div>
+    </div>
+    <div class="container">
+</div>
+    <div class="form-footer-div">
+        <div class="button-div">
+            <button kendoButton icon="cancel"  routerLink="/admin/vehicles" class="footer-btn-icon">GO BACK</button>
+        </div>
+    </div>      
+</div>

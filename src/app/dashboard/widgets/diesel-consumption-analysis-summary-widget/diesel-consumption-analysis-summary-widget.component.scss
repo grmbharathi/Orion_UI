@@ -1,0 +1,23 @@
+.label{
+    font-size: larger;
+    height: 40px;
+    border-width: 3px;
+}
+.label-text{
+    font-size: medium;
+}
+.mainDiv{
+    width: 100%; 
+    display: flex; 
+    background-color: #fff; 
+    padding-top: 2px;
+}
+.subDiv{
+    width: 33%; text-align: center;
+}
+.lableHeader{
+    font-size: 14px;
+}
+.lableValue{
+    font-weight: 600;font-size: 20px;
+}

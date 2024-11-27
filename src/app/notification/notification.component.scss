@@ -1,0 +1,45 @@
+.k-textbox {
+    width: 250px;
+  }
+  .k-textbox .send-button {
+    color: #ff6358;
+    width: 44px;
+  }
+
+  .content-container {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    overflow: auto;
+    height: calc(100vh - 220px);
+}
+
+
+.k-card-body{
+  border-bottom: 2px solid lightblue;
+}
+
+kendo-card, kendo-card-header, kendo-card-body, kendo-card-actions, kendo-card-footer {
+  display: grid;
+}
+div label{
+  width: 150px;
+}
+.notification_footer_class{
+  position: fixed;
+  bottom: 0px;
+  width:300px;
+}
+
+.notification_div{
+  padding: 10px 10px 0px;
+}
+
+.no_recent_notification_div{
+  margin-top: 100px;
+  margin-left:70px
+}
+
+.wrapper{
+  padding: 0px 10px;
+}

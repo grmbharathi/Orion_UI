@@ -1,0 +1,34 @@
+<kendo-chart  [seriesColors]="[ '#006DB6', '#8E278F']">
+    <kendo-chart-title text="Refuel Frequency"></kendo-chart-title>
+    <kendo-chart-legend position="bottom" orientation="horizontal">
+    </kendo-chart-legend>
+  
+    <kendo-chart-category-axis>
+      <kendo-chart-category-axis-item
+        [categories]="data.categories"
+        >
+  
+        <kendo-chart-category-axis-item-labels  [rotation]="0">
+        </kendo-chart-category-axis-item-labels>
+  
+      </kendo-chart-category-axis-item>
+    </kendo-chart-category-axis>
+  
+    <kendo-chart-value-axis>
+      <kendo-chart-value-axis-item  >
+        <kendo-chart-value-axis-item-labels></kendo-chart-value-axis-item-labels>
+      </kendo-chart-value-axis-item>
+    </kendo-chart-value-axis>
+  
+    <kendo-chart-series>
+      <kendo-chart-series-item *ngFor='let item of data?.seriesData'
+      type='column' [data]='item.data' [name]='item.name'>
+  
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+  </kendo-chart>
+  
+  
+  

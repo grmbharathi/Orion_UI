@@ -1,0 +1,46 @@
+<kendo-dialog title="Proximity Card (By Quantity Range)" 
+    *ngIf="open" 
+    (close)="onCancel()"  
+    [minWidth]="250" 
+    [width]="600" >
+    <div>
+        <kendo-chart (seriesClick)="onSeriesClick(2)" >
+            <kendo-chart-legend position="bottom"></kendo-chart-legend>
+        
+            <kendo-chart-category-axis>
+                <kendo-chart-category-axis-item [categories]="data.categories"
+                [majorGridLines]="{visible:false}">
+        
+                    <kendo-chart-category-axis-item-labels>
+                    </kendo-chart-category-axis-item-labels>
+        
+                </kendo-chart-category-axis-item>
+            </kendo-chart-category-axis>
+        
+            <kendo-chart-value-axis>
+                <kendo-chart-value-axis-item  >
+                  <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
+                </kendo-chart-value-axis-item>
+              </kendo-chart-value-axis>
+            <kendo-chart-series>
+                <kendo-chart-series-item type='bar' [spacing]="0" [data]='data'
+                 [name]='series[0].name' categoryField="label"
+                    field="value1" [labels]='{ visible: false}'>
+                    <kendo-chart-series-item-labels [visible]="true"
+                     [content]="seriesLabel"></kendo-chart-series-item-labels>
+        
+                    <kendo-chart-series-item-tooltip>
+                    </kendo-chart-series-item-tooltip>
+                </kendo-chart-series-item>
+            </kendo-chart-series>
+        </kendo-chart>
+
+    </div>
+    <kendo-dialog-actions>
+        <div class="dialog-action-btn">
+            <div class="btn-div">
+                <button kendoButton icon="close" (click)="onCancel()" class="btn-icon">Close</button>
+            </div>
+        </div>
+    </kendo-dialog-actions>
+</kendo-dialog>

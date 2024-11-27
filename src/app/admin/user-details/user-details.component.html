@@ -1,0 +1,110 @@
+<div class="container">
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+    <form class="k-form formClass" [formGroup]="form">
+    <div class="content-detail-view">
+        <div class="row">
+            <h2 class="page-header">Profile</h2>
+        </div>
+            <div class="form-container">
+                <div class="form-column-container">
+                    <div class="form-input-box">
+                        <kendo-label text="First Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.firstName">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Last Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.lastName">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="User Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.userName">
+                        </kendo-textbox>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Email:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.email">
+                        </kendo-textbox>
+                    </div>
+                </div> 
+
+                <div class="form-column-container">
+                    
+                    <div class="form-input-box">
+                        <kendo-label text="Role:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.role?.name">
+                        </kendo-textbox>
+                    </div>                   
+
+                    <div class="form-input-box">
+                        <kendo-label text="Sites:" class="form-kendo-label"></kendo-label>
+                        <kendo-multiselect class="form-field"
+                            [valueField]="'id'"
+                            [textField]="'name'"
+                            formControlName="site" 
+                            [readonly]="true">
+                        </kendo-multiselect>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="Status:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true"  [value]="userDetails?.status">
+                        </kendo-textbox>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+    <div class="content-detail-view">
+        <div class="row">
+            <h2 class="page-header">Address</h2>
+        </div>
+        <div class="form-container">
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="House Number:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.houseNumber">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Address Line:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.addressLine1">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Street:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.street">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="City:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.city">
+                    </kendo-textbox>
+                </div>                
+            </div>
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="Country:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.country?.name">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="State:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.state">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="ZipCode:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="userDetails?.address?.zipCode">
+                    </kendo-textbox>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+    <div class="form-footer-div">
+        <div class="button-div">
+            <button kendoButton icon="cancel" routerLink="/admin/users" class="footer-btn-icon">GO BACK</button>
+        </div>
+    </div>      
+</div>

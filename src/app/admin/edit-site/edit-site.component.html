@@ -1,0 +1,112 @@
+<div class="container-fluid" #appendTo>
+  <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+  <form class="k-form formClass" [formGroup]="form">
+    <div class="content-detail-view">
+      <div class="row">
+        <h2 class="page-header">Site Details</h2>
+      </div>
+      <div class="form-container">
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="Name:" class="form-kendo-label"></kendo-label>
+            <kendo-formfield class="form-field">
+              <kendo-textbox formControlName="name" [value]="siteDetails?.name">
+              </kendo-textbox>
+              <kendo-formerror>Error: Name is required</kendo-formerror>
+            </kendo-formfield>
+          </div>
+        </div>
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="Code:" class="form-kendo-label"></kendo-label>
+            <kendo-formfield class="form-field">
+              <kendo-textbox formControlName="code" [value]="siteDetails?.code">
+              </kendo-textbox>
+              <kendo-formerror>Error: Code is required</kendo-formerror>
+            </kendo-formfield>
+          </div>
+        </div>
+      </div>
+      <div class="form-column-container">
+        <div class="form-input-box col-6">
+          <kendo-label text="Manager Emails (comma separated):" class="form-kendo-label"></kendo-label>
+          <kendo-formfield class="form-field">
+            <kendo-textbox formControlName="managerEmailIds" [value]="siteDetails?.managerEmailIds">
+            </kendo-textbox>
+          </kendo-formfield>
+        </div>
+      </div>
+
+    </div>
+    <div class="content-detail-view">
+      <div class="row">
+        <h2 class="page-header">Address</h2>
+      </div>
+      <div class="form-container">
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="House Number:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="houseNumber" [value]="siteDetails?.address?.houseNumber">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="Address Line:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="addressLine1"
+                           [value]="siteDetails?.address?.addressLine1">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="Country:" class="form-kendo-label"></kendo-label>
+            <kendo-dropdownlist class="form-field"
+                                formControlName="country"
+                                [data]="countryD"
+                                [valueField]="'id'"
+                                [textField]="'name'"
+                                [filterable]="true"
+                                (selectionChange)="selectionChange($event)"
+                                (filterChange)="handleFilter($event)"
+            ></kendo-dropdownlist>
+          </div>
+
+          <div class="form-input-box">
+            <kendo-label text="ZipCode:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="zipCode" [value]="siteDetails?.address?.zipCode">
+            </kendo-textbox>
+          </div>
+
+        </div>
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="Street:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="street" [value]="siteDetails?.address?.street">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="City:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="city" [value]="siteDetails?.address?.city">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="State:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="state" [value]="siteDetails?.address?.state">
+            </kendo-textbox>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="wrap" *ngIf="loading">
+    <div class="example-item">
+      <div class="k-block">
+        <kendo-loader></kendo-loader>
+      </div>
+    </div>
+  </div>
+  <div class="form-footer-div">
+    <div class="button-div">
+      <button kendoButton icon="cancel" routerLink="/admin/sites" class="footer-btn-icon">Cancel</button>
+      <button kendoButton icon="check" class="footer-btn-icon" (click)="editSite()">Save</button>
+    </div>
+  </div>
+</div>

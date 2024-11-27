@@ -1,0 +1,25 @@
+<div class="container-fluid">
+   
+    <kendo-tabstrip tabPosition="bottom">
+        <kendo-tabstrip-tab title="Dashboard 1" [selected]="true">
+            <ng-template kendoTabContent style="padding: 0px;">
+                <div class="dashboard-panel">
+                    <!-- <kendo-tilelayout style="gap: 2px; padding: 0px;" [columns]="8" [rowHeight]="90" [resizable]="true"
+                        [reorderable]="true"> -->
+                        <app-dashboard1></app-dashboard1>              
+                    <!-- </kendo-tilelayout> -->
+                </div>
+            </ng-template>
+        </kendo-tabstrip-tab>
+        <kendo-tabstrip-tab title="Dashbaord 2">
+            <ng-template kendoTabContent>
+                <div class="dashboard-panel">
+                    <!-- <kendo-tilelayout style="gap: 2px; padding: 0px;" [columns]="8" [rowHeight]="90" [resizable]="true"
+                        [reorderable]="true"> -->
+                    <app-dashboard2></app-dashboard2>
+                   <!-- </kendo-tilelayout> -->
+                </div>
+            </ng-template>
+        </kendo-tabstrip-tab>
+    </kendo-tabstrip>
+</div>

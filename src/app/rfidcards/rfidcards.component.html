@@ -1,0 +1,128 @@
+<div class="container" #appendTo>
+    <div class="row">
+        <h5 class="page-header">RFID
+            <span class="k-icon k-i-plus-circle icon" routerLink="add-rfid" title="Create New RFID Card"></span>
+        </h5>
+    </div>
+
+    <kendo-grid [data]="gridView" [scrollable]="'scrollable'" [height]="475" [pageSize]="size" [skip]="skip"
+        [pageable]="true" [sortable]="true" filterable="menu" [filter]="filter" [loading]="loading"
+        (pageChange)="pageChange($event)" (sortChange)="sortChange($event)" (filterChange)="filterChange($event)"
+        (edit)="editHandler($event)" (remove)="cancelHandler($event)">
+
+        <ng-template kendoGridToolbarTemplate>
+            <div 
+            style="width:100%; display: flex; flex-flow: row;justify-content: space-between;align-items: center;"
+            class="k-textbox k-grid-search k-display-flex search-header">
+                <span>
+                    <span class="k-input-icon">
+                        <span class="k-icon k-i-search"></span>
+                        <i class="fa fa-angle-double-up"></i>
+                    </span>
+                    <kendo-textbox autocomplete="off" #txtSearchStringInput placeholder="Search..." title="Search..."
+                        class="search-input txtSearchString"></kendo-textbox>
+                </span> 
+                <button  type="button" kendoGridExcelCommand icon="file-excel">
+                    Export to Excel
+                </button>   
+            </div>
+        </ng-template>
+
+
+        <kendo-grid-column field="site.name" title="Site" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column" let-filterService="filterService">
+                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                    [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-string-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="vehicle.description" title="Asset ID" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column" let-filterService="filterService">
+                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                    [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-string-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="vehicle.licenseNo" title="License Number" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
+                let-filterService="filterService">
+                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-string-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="status" title="Status" [width]="80"></kendo-grid-column>
+        <kendo-grid-column field="tankCapacity" title="Capacity(Ltr)" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column" let-filterService="filterService">
+                <kendo-grid-numeric-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                    [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-lt-operator></kendo-filter-lt-operator>
+                    <kendo-filter-gt-operator></kendo-filter-gt-operator>
+                    <kendo-filter-lte-operator></kendo-filter-lte-operator>
+                    <kendo-filter-gte-operator></kendo-filter-gte-operator>
+                </kendo-grid-numeric-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="oldTagNumber" title="Old Tag No" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column" let-filterService="filterService">
+                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                    [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-string-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="tagNumber" title="Tag No" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column" let-filterService="filterService">
+                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                    [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-string-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-command-column title="Actions" [width]="145">
+            <ng-template kendoGridCellTemplate let-isNew="isNew" let-dataItem>
+                <button kendoGridEditCommand [primary]="true"
+                    *ngIf="dataItem.status == 'DRAFT' || dataItem.status == 'REJECTED'">Edit</button>
+                <button (click)="sentForApprovalHandler(dataItem)" class="sentForApprovalButton"
+                    *ngIf="dataItem.status == 'DRAFT'">For Approval</button>
+                <button (click)="viewRFID(dataItem)" class="viewRFIDButton">View</button>
+                <button kendoGridRemoveCommand
+                    *ngIf="dataItem.status == 'DRAFT' || dataItem.status == 'REJECTED'">Cancel</button>
+            </ng-template>
+        </kendo-grid-command-column>
+
+        <ng-template kendoPagerTemplate let-totalPages="totalPages" let-currentPage="currentPage">
+            <kendo-pager-prev-buttons></kendo-pager-prev-buttons>
+            <kendo-pager-numeric-buttons [buttonCount]="5"></kendo-pager-numeric-buttons>
+            <kendo-pager-next-buttons></kendo-pager-next-buttons>
+            <kendo-pager-info></kendo-pager-info>
+            <kendo-pager-page-sizes [pageSizes]="[10, 20, 50, 100]"></kendo-pager-page-sizes>
+            Page: {{ currentPage }}
+        </ng-template>
+        <kendo-grid-messages [pagerItemsPerPage]="'RFID per page'" [pagerItems]="'items'" [pagerOf]="'of'"
+            [pagerPage]="'custom Page text'">
+        </kendo-grid-messages>
+
+        <kendo-grid-excel 
+            fileName="RFIDList.xlsx"
+            [fetchData]="exportAllData.bind(this)"
+            >
+        </kendo-grid-excel>
+
+    </kendo-grid>
+</div>

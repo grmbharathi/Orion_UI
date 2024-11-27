@@ -1,0 +1,52 @@
+<div class="container">
+    <kendo-grid [data]="gridView" [scrollable]="'scrollable'" [height]="400"
+            [pageable]="false" [sortable]="false"
+            [loading]="loading">
+            <ng-template kendoGridToolbarTemplate>
+                <div style="width:100%; display: flex; flex-flow: row;justify-content: space-between;align-items: center;">
+                    <h2 class="page-header">VEHICLE MONTHLY CONSUMPTION</h2>
+                    <button style="align-self: flex-end;" type="button" kendoGridExcelCommand icon="file-excel">
+                    Export to Excel
+                    </button>
+                </div>
+            </ng-template>
+
+            <kendo-grid-column field="siteName" title="Site Name" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="vehicleName" title="Vehicle Name" [width]="120">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="vehicleLicenseNo" title="License Plate" [width]="120">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+
+            <kendo-grid-column *ngFor="let itm of months" [field]="itm" [title]="itm" [width]="80" [style]="{'text-align': 'right'}">
+                <ng-template kendoGridCellTemplate let-column="column" let-dataItem>
+                     {{ dataItem.data[itm]?dataItem.data[itm]:0 | number : '1.2-2'}}
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-excel fileName="vehicle_monthly_data.xlsx" [fetchData]="exportAllData.bind(this)">
+                <kendo-excelexport-column field="siteName" title="Site Name" [width]="80">
+                    <ng-template kendoGridFilterMenuTemplate let-column="column">
+                    </ng-template>
+                </kendo-excelexport-column>
+                <kendo-excelexport-column field="vehicleName" title="Vehicle Name" [width]="80">
+                    <ng-template kendoGridFilterMenuTemplate let-column="column">
+                    </ng-template>
+                </kendo-excelexport-column>
+                <kendo-excelexport-column field="vehicleLicenseNo" title="License Plate" [width]=80>
+                    <ng-template kendoGridFilterMenuTemplate let-column="column">
+                    </ng-template>
+                </kendo-excelexport-column>
+
+                <kendo-excelexport-column *ngFor="let itm of months" [field]="itm" [title]="itm" [width]=80 [style]="{'text-align': 'right'}">
+
+                </kendo-excelexport-column>
+            </kendo-grid-excel>
+
+        </kendo-grid>
+    </div>

@@ -1,0 +1,179 @@
+/* pt-sans-regular - cyrillic */
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 400;
+  src: url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-regular.eot'); /* IE9 Compat Modes */
+  src: local(''),
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-regular.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-regular.woff2') format('woff2'), /* Super Modern Browsers */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-regular.woff') format('woff'), /* Modern Browsers */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-regular.ttf') format('truetype'), /* Safari, Android, iOS */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-regular.svg#PTSans') format('svg'); /* Legacy iOS */
+}
+/* pt-sans-700 - cyrillic */
+@font-face {
+  font-family: 'PT Sans';
+  font-style: normal;
+  font-weight: 700;
+  src: url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-700.eot'); /* IE9 Compat Modes */
+  src: local(''),
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-700.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-700.woff2') format('woff2'), /* Super Modern Browsers */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-700.woff') format('woff'), /* Modern Browsers */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-700.ttf') format('truetype'), /* Safari, Android, iOS */
+  url('assets/fonts/pt-sans-v12-cyrillic/pt-sans-v12-cyrillic-700.svg#PTSans') format('svg'); /* Legacy iOS */
+}
+
+@import "themes/th1.scss";
+
+/* You can add global styles to this file, and also import other style files */
+body {
+  font-size: 15px;
+  margin: 0;
+  font-family: "PT Sans";
+}
+
+app-root {
+  display: block;
+  box-sizing: border-box;
+  height: 100vh;
+}
+
+app-root > .k-icon.k-i-loading {
+  font-size: 64px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.widget-header {
+  background-color: $secondary;
+  color: #fff;
+  padding: 10px 10px;
+  font-weight: bold;
+}
+.widget-content {
+  padding: 5px 10px;
+}
+.container-fluid {
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+}
+.content-detail-view {
+  background: #f7f4f2;
+  display: inline-block;
+  width: 100%;
+  padding: 20px 10px;
+}
+
+.content-detail-view input.input-detail-view,
+.content-detail-view input.k-input,
+.content-detail-view button.input-detail-view,
+.content-detail-view input.select-detail-view {
+  height: 24px !important;
+}
+
+.k-drawer-item {
+  .k-icon {
+    margin: 0;
+  }
+  padding-inline: 6px;
+}
+
+.k-drawer-item.k-state-selected {
+  background-color: #ffffff;
+  color: #e1173f;
+}
+.k-drawer-item:hover,
+.k-drawer-item.k-state-hover {
+  color: #424242;
+  background: #52b0df url(assets/images/menu-hover.jpg) repeat-y 0 0 !important;
+}
+
+.k-button.btn-export-pdf,
+.k-button.btn-export-excel {
+  margin-left: 10px;
+}
+.k-button.btn-export-pdf {
+  background-position: right top !important;
+}
+.k-button.btn-export-pdf,
+.k-button.btn-export-excel {
+  margin-left: 10px;
+}
+.k-button.btn-export-csv,
+.k-button.btn-export-async {
+  background-position: left top !important;
+}
+
+.k-button.btn-export-excel,
+.k-button.btn-export-pdf,
+.k-button.btn-export-csv,
+.k-button.btn-export-async {
+  background: url(assets/images/export-buttons.png) no-repeat !important;
+  border: 0 !important;
+  width: 26px;
+  height: 26px;
+  color: #fff;
+  float: right;
+  box-shadow: none;
+  margin-left: 10px;
+}
+
+.k-form-legend {
+  font-weight: bold;
+}
+
+.page-header {
+  font-size: 25px;
+  margin: 20px;
+}
+.icon {
+  font-size: 26px;
+  color: #e1173f;
+  cursor: pointer;
+  margin-top: -4px;
+  margin-left: 5px;
+}
+
+.form-container {
+  display: flex;
+}
+
+div.search-header {
+  display: inline-block;
+  width: 100%;
+  clear: both;
+  background: #4fa7d5;
+  padding: 25px 25px 25px 0px;
+  position: relative;
+}
+span.k-input-icon {
+  padding: 5px;
+
+  .k-icon {
+    color: #ffff;
+    font-size: 20px;
+  }
+}
+.k-drawer-item.k-level-1 {
+  padding-inline-start: 15px;
+}
+
+.k-tabstrip-content.k-active, .k-tabstrip > .k-content.k-active {
+  overflow: hidden;
+}
+
+.k-button-md.k-icon-button {
+  color: #ffffff;
+  background-color: #e1173f;
+  border-color: #e1173f;
+}
+
+k-drawer-wrapper {
+  height: calc(100vh - 65px);
+}

@@ -1,0 +1,33 @@
+<kendo-chart style="height: 180px" [seriesColors]="[ '#006DB6', '#8E278F']">
+  <kendo-chart-title text="Sites Dispensed (Last 6 Months)"></kendo-chart-title>
+  <kendo-chart-legend position="bottom" orientation="horizontal">
+  </kendo-chart-legend>
+
+  <kendo-chart-category-axis>
+    <kendo-chart-category-axis-item
+      [categories]="gData.categories"
+      >
+
+      <kendo-chart-category-axis-item-labels  [rotation]="0">
+      </kendo-chart-category-axis-item-labels>
+
+    </kendo-chart-category-axis-item>
+  </kendo-chart-category-axis>
+
+  <kendo-chart-value-axis>
+    <kendo-chart-value-axis-item [majorUnit]="200000" >
+      <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
+    </kendo-chart-value-axis-item>
+  </kendo-chart-value-axis>
+
+  <kendo-chart-series>
+    <kendo-chart-series-item *ngFor='let item of gData?.seriesData'
+    type='column' [data]='item.data' [name]='item.name'>
+
+      <kendo-chart-series-item-tooltip >
+      </kendo-chart-series-item-tooltip>
+    </kendo-chart-series-item>
+  </kendo-chart-series>
+</kendo-chart>
+
+

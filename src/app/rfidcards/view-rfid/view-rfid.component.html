@@ -1,0 +1,136 @@
+<div class="container" >
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>    
+    <div class="content-detail-view" style="overflow: auto; height: calc(70vh)">
+        <div class="form-container">
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="Site:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.site?.name">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Assets Id:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.vehicle?.description">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Vehicle Manufacturer:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.vehicle?.manufacturer?.name">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Vehicle Models:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.vehicle?.model?.name">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Vehicle License Number:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.vehicle?.licenseNo"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Fleet Name:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.fleetName"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Certified Tank Capacity:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.tankCapacity"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Release Date:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" value="{{rfidRequestDetails?.releaseDate | date:'dd/MM/yyyy'}}">
+                    </kendo-textbox>
+                </div>
+               
+                
+            </div> 
+
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="Request For:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.requestFor"></kendo-textbox>
+                </div>
+                <div class="form-input-box" *ngIf="!newRequestForRFID">
+                    <kendo-label text="Old RFID Tag No:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.oldTagNumber"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="RFID Tag No:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.tagNumber"></kendo-textbox>
+                </div>
+                <div class="form-input-box" *ngIf="!newRequestForRFID">
+                    <kendo-label text="Block Date:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" value="{{rfidRequestDetails?.blockDate | date:'dd/MM/yyyy'}}"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Card Layout:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.cardLayout?.description"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Card Customer:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.cardLayout?.customer"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Card Number:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.cardLayout?.number"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Card System:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="rfidRequestDetails?.cardSystem?.name"></kendo-textbox>
+                </div>                
+                <div class="form-input-box">
+                    <kendo-label text="Expiry Date:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" value="{{rfidRequestDetails?.expiryDate | date:'dd/MM/yyyy'}}">
+                    </kendo-textbox>
+                </div>
+            </div>
+        </div>
+        <!-- History section-->
+        <div>
+            <div class="row">
+                <h1 class="page-header">History</h1>
+            </div>
+            <kendo-grid [data]="gridView" [scrollable]="'scrollable'" [height]="250" [pageSize]="size" 
+                [skip]="skip" [pageable]="true" (pageChange)="pageChange($event)"
+                [sortable]="true" (sortChange)="sortChange($event)" [loading]="loading">
+                
+                <kendo-grid-column field="prevStatus" title="Old Value" [width]="80"></kendo-grid-column>
+                <kendo-grid-column field="action" title="New Value" [width]="80"></kendo-grid-column>
+                <kendo-grid-column field="note" title="Note" [width]="80"></kendo-grid-column>
+                <kendo-grid-column field="lastModifiedBy" title="Modified By" [width]="80"></kendo-grid-column>
+                <kendo-grid-column field="lastModifiedOn" title="Modified On" [width]="80">
+                    <ng-template kendoGridFilterMenuTemplate let-column="column">
+                    </ng-template>
+                    <ng-template kendoGridCellTemplate let-dataItem>
+                        {{ dataItem.lastModifiedOn | date:'dd/MM/YYYY' }}
+                    </ng-template>
+                </kendo-grid-column>
+
+                <ng-template kendoPagerTemplate let-totalPages="totalPages" let-currentPage="currentPage">
+                    <kendo-pager-prev-buttons></kendo-pager-prev-buttons>
+                    <kendo-pager-numeric-buttons [buttonCount]="5"></kendo-pager-numeric-buttons>
+                    <kendo-pager-next-buttons></kendo-pager-next-buttons>
+                    <kendo-pager-info></kendo-pager-info>
+                    <kendo-pager-page-sizes [pageSizes]="[10, 25, 50, 100]"></kendo-pager-page-sizes>
+                    Page: {{ currentPage }}
+                </ng-template>
+                <kendo-grid-messages [pagerItemsPerPage]="'RFID History per page'" [pagerItems]="'items'" [pagerOf]="'of'"
+                    [pagerPage]="'custom Page text'">
+                </kendo-grid-messages>
+            </kendo-grid>
+        </div>    
+    </div>
+    
+
+
+    <div class="form-footer-div">
+
+        <div class="button-div">
+            <button kendoButton icon="cancel" *ngIf="status=='MYREQUEST'" routerLink="/cards" class="footer-btn-icon">GO BACK</button>
+            <button kendoButton icon="cancel" *ngIf="status=='approval'" routerLink="/cards/approval" class="footer-btn-icon">GO BACK</button>
+            <button kendoButton icon="cancel" *ngIf="status=='authorisation'" routerLink="/cards/authorisation" class="footer-btn-icon">GO BACK</button>
+            <button kendoButton icon="cancel" *ngIf="status=='all'" routerLink="/cards/all" class="footer-btn-icon">GO BACK</button>
+            <button kendoButton icon="cancel" *ngIf="status=='approved'" routerLink="/cards/approved" class="footer-btn-icon">GO BACK</button>
+            <button kendoButton icon="cancel" *ngIf="status=='rejected'" routerLink="/cards/rejected" class="footer-btn-icon">GO BACK</button>
+        </div>
+    </div>    
+</div>

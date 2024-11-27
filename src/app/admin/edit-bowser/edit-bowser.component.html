@@ -1,0 +1,72 @@
+<div class="container-fluid" #appendTo>
+  <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+
+  <form class="k-form formClass" [formGroup]="form">
+    <div class="content-detail-view">
+      <div class="form-container">
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="Bowser Name:" class="form-kendo-label"></kendo-label>
+            <kendo-formfield class="form-field">
+              <kendo-textbox formControlName="bowserName" class="form-text-box" required>
+              </kendo-textbox>
+              <kendo-formerror>Error: Bowser Name is required</kendo-formerror>
+            </kendo-formfield>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="Terminal:" class="form-kendo-label"></kendo-label>
+            <button kendoButton icon="search" class="form-btn-icon"
+                    (click)="openTerminalDialog()">
+              {{ selectedTerminal?.description }}
+            </button>
+          </div>
+        </div>
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="Site:" class="form-kendo-label"></kendo-label>
+            <button kendoButton icon="search" class="form-btn-icon" (click)="openSiteDialog()">
+              {{ selectedSite?.name }}
+            </button>
+          </div>
+
+          <div class="form-input-box">
+            <kendo-label text="Linked Cards:" class="form-kendo-label"></kendo-label>
+            <button kendoButton icon="search" class="form-btn-icon" (click)="openRFIDDialog()">
+            </button>
+          </div>
+          <div class="k-column k-text-right" orientation="vertical">
+            <kendo-chip
+              *ngFor="let card of selectedBowser?.cards"
+              [label]="card.tagNumber"
+              [removable]="true"
+              (remove)="onRemoveCard($event)"
+            >
+            </kendo-chip>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="wrap" *ngIf="loading">
+    <div class="example-item">
+      <div class="k-block">
+        <kendo-loader></kendo-loader>
+      </div>
+    </div>
+  </div>
+  <div class="form-footer-div">
+    <div class="button-div">
+      <button kendoButton icon="cancel" routerLink="/admin/bowsers" class="footer-btn-icon">Cancel</button>
+      <button kendoButton icon="check" class="footer-btn-icon" (click)="editBowser()">Save</button>
+    </div>
+  </div>
+</div>
+
+<app-site-selection [(open)]="siteDialogOpened" (siteSelectionchange)="onSiteSelectionchange($event)">
+</app-site-selection>
+
+<app-rfid-selection [(open)]="rfidDialogOpened" (rfidSelectionchange)="onRFIDSelectionchange($event)">
+</app-rfid-selection>
+
+<app-terminal-selection [(open)]="terminalDialogueOpened" (terminalSelectionchange)="onTerminalSelectionchange($event)">
+</app-terminal-selection>

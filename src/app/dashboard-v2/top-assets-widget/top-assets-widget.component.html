@@ -1,0 +1,48 @@
+<div style="text-align: center; font-size: larger; padding:5px;">
+    Dispensed (Top 10 Assets)</div>
+    <h6 style="cursor: pointer; position: absolute; top: 1px; right: 10px; font-size: 24px;" 
+    title="Help" kendoTooltip [tooltipTemplate]="template" position="left">
+        <span class="k-color-blue k-icon k-i-help k-icon-sm"></span>
+      </h6>
+      <ng-template #template let-anchor>
+        <div class="popup-content">
+          <p style="padding-left: 6px;">
+            Top 10 Assets Diesel Dispensed
+           <li >This bar chart represents highest diesel dispensed to
+            assets, it also shows top 10 Assets.</li>  
+          </p>
+        </div>
+      </ng-template>
+<kendo-chart style="height: 100%;" >
+    <!-- <kendo-chart-title text="Dispensed (Top 10 Assets)"></kendo-chart-title> -->
+    <kendo-chart-legend position="bottom"></kendo-chart-legend>
+    <kendo-chart-category-axis>
+        <kendo-chart-category-axis-item [categories]="data.categories"
+        [majorGridLines]="{visible:false}">
+
+            <kendo-chart-category-axis-item-labels>
+            </kendo-chart-category-axis-item-labels>
+
+        </kendo-chart-category-axis-item>
+    </kendo-chart-category-axis>
+
+    <kendo-chart-value-axis>
+        <kendo-chart-value-axis-item >
+          <kendo-chart-value-axis-item-labels [content]="valueAxisLabel" [visible]="false"></kendo-chart-value-axis-item-labels>
+        </kendo-chart-value-axis-item>
+      </kendo-chart-value-axis>
+    <kendo-chart-series>
+        <kendo-chart-series-item type='bar' [spacing]="0" [data]='data'
+         [name]='series[0].name' categoryField="label"
+            field="value1" [labels]='{ visible: false}'>
+            <kendo-chart-series-item-labels [visible]="true"
+             position="insideEnd"
+             [content]="seriesLabel"
+             colorField="color"
+             ></kendo-chart-series-item-labels>
+
+            <kendo-chart-series-item-tooltip>
+            </kendo-chart-series-item-tooltip>
+        </kendo-chart-series-item>
+    </kendo-chart-series>
+</kendo-chart>

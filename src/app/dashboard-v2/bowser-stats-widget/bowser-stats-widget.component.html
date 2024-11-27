@@ -1,0 +1,15 @@
+<!--<div class="k-column k-display-4 k-text-center">🚚</div> -->
+
+
+<div style="display: flex; gap:16px;">
+    <img width="32" height="32" src="./assets/images/tank-wagon.svg"/>
+    <div>
+        <h5>{{data?.totalDelivery?.value1/1000}} K </h5>
+        <div>Count: {{data?.totalDelivery?.value2}} </div>
+    </div>
+</div>
+<div width="100%">
+    <kendo-sparkline style="width: 90%;" 
+    [resizeRateLimit]="0" 
+    [data]="sparklineData" type="area"> </kendo-sparkline>
+</div>

@@ -1,0 +1,15 @@
+<kendo-chart style="height: 100%;">
+    <kendo-chart-title text="RFID Reconcilation"></kendo-chart-title>
+    <kendo-chart-category-axis>
+      <kendo-chart-category-axis-item
+        [categories]="gData.categories"
+        [title]="{ text: 'Months' }">
+      </kendo-chart-category-axis-item>
+    </kendo-chart-category-axis>
+    <kendo-chart-series>
+      <kendo-chart-series-item *ngFor='let item of gData?.seriesData'
+        [title]="{ text: 'RFID Cards Count' }"
+        type='line' [data]='item.data' [name]='item.name'>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+  </kendo-chart>

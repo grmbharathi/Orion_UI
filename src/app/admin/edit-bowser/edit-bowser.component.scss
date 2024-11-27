@@ -1,0 +1,109 @@
+.container-fluid {
+  height: 100%;
+  overflow-y: auto;
+}
+
+.form-column-container {
+  display: block;
+  flex: 1;
+
+  .form-input-box {
+    display: flex;
+    padding: 10px;
+
+    .form-kendo-label {
+      align-items: flex-start;
+      font-weight: bold;
+      flex: 1;
+      padding-top: 4px;
+    }
+
+    .form-btn-icon {
+      color: white;
+      background-color: #4fa7d5;
+      flex: 2;
+      width: 100%;
+    }
+
+    .form-field {
+      flex: 2;
+      padding: 0px 0px 0px 0px;
+      margin-top: 0px;
+
+      .form-text-box {
+        background-color: white;
+      }
+    }
+
+    .datePicker {
+      flex: 2;
+      padding: 0px 0px 0px 0px;
+      margin-top: 0px;
+
+      .form-text-box {
+        background-color: white;
+      }
+    }
+  }
+}
+
+.form-footer-div {
+  display: flex;
+  width: 100%;
+  background: #f7f4f2;
+  padding: 15px;
+  justify-content: flex-start;
+  margin: 10px 10px 10px 0px;
+
+  .button-div {
+    display: flex;
+  }
+
+  .footer-btn-icon {
+    color: white;
+    background-color: #e21d3e;
+    margin-right: 20px;
+  }
+}
+
+.searchInput {
+  height: 25px !important;
+  text-indent: 0px;
+  width: 95%;
+  border-radius: 3px;
+  color: #3d3d3c;
+}
+
+.btn-icon {
+  color: white;
+  background-color: #e21d3e;
+  margin-right: 20px;
+}
+
+.treeview-alert {
+  text-align: center;
+  padding: 8px 0px 0px 0px;
+  font-size: 15px;
+}
+
+.wrap {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  z-index: 9;
+  background: rgba(250, 250, 250, 0.6);
+  width: 100vw;
+  height: 100vh;
+  top: 0px;
+  justify-content: center;
+  padding-bottom: 120px;
+}
+
+.k-block {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 80px;
+  background: transparent;
+  border: none;
+}

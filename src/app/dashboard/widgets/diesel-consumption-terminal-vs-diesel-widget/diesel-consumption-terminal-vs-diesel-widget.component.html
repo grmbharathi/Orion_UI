@@ -1,0 +1,26 @@
+<kendo-chart style="height: 100%;" >
+    <kendo-chart-title text="Diesel Consumption Terminal wise"></kendo-chart-title>
+    <kendo-chart-category-axis>
+      <kendo-chart-category-axis-item
+        [categories]="categories"
+        [title]="{ text: 'Terminals' }">
+        <kendo-chart-category-axis-item-labels [rotation]="-45">
+        </kendo-chart-category-axis-item-labels>
+      </kendo-chart-category-axis-item>
+    </kendo-chart-category-axis>
+    <kendo-chart-value-axis>
+      <kendo-chart-value-axis-item  >
+        <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
+      </kendo-chart-value-axis-item>
+    </kendo-chart-value-axis>
+    <kendo-chart-series>
+      <kendo-chart-series-item *ngFor='let item of series'
+        type='column'
+        [spacing]="0"
+        [data]='item.data' [name]='item.name'>
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+  </kendo-chart> 
+  

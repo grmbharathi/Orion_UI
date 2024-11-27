@@ -1,0 +1,53 @@
+<div class="row notification_div">
+    <h5 >
+        <span class="k-icon k-i-notification notification-icon"></span>Notification
+        <span class="k-icon k-i-close" style="float: right;" (click)="closeNotification()"></span>
+    </h5>
+</div>
+    
+<div class="wrapper">
+    <div class="content-container">
+        <div class="clr-row no_recent_notification_div" *ngIf="isNotification" 
+            >No Recent Notifications!!!</div>
+
+        <kendo-card width="320px" *ngFor='let item of data'>
+            <kendo-card-body>
+            <h6><b>{{item.exception_for | titlecase }} Exception for </b> - {{item.siteName}} ,{{item.vehicleName}}</h6>
+            <hr kendoCardSeparator />
+            <div>
+                <label><b>License Plate Number :</b></label>
+                <span class="licensePlateNo">
+                    {{item.license_no}}
+                </span>
+            </div>
+    
+            <div>
+                <label><b>Transaction Date :</b></label>
+                <span class="transactionDate">
+                    {{item.start_date_time | date:'dd/MM/yyyy' }}
+                </span>
+            </div>
+    
+            <div><label><b>Quantity :</b></label>
+                <span class="quantity">
+                    {{item.quantity}}
+                </span>
+            </div>
+
+            <div><label><b>Capacity :</b></label>
+                <span class="sevenDayMovingAverage">
+                    {{item.seven_day_moving_avg | number : '1.2-2'}}
+                </span>
+            </div>
+            </kendo-card-body>
+        </kendo-card>
+    </div>
+    
+</div>
+<kendo-datapager
+        [pageSize]="pageSize"
+        [skip]="skip"
+        [total]="total"
+        (pageChange)="onPageChange($event)"
+        class="notification_footer_class">
+    </kendo-datapager>

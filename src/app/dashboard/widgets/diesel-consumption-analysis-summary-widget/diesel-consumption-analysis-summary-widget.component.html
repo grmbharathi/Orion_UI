@@ -1,0 +1,42 @@
+<div class="mainDiv">
+    <div class="subDiv">
+        <p class="lableHeader"> 
+            STATIONS TO ASSETS
+        </p>
+        <p class="lableValue">
+            {{ summaryData?.stationToVehicle }}
+        </p>
+    </div>
+    <div class="subDiv">
+        <p class="lableHeader">
+            BOWSERS TO ASSETS 
+        </p>
+        <p class="lableValue">
+            {{ summaryData?.bowserToVehicle }}
+        </p>
+    </div>
+    <div class="subDiv">
+        <p class="lableHeader">
+            STATIONS TO BOWSERS
+        </p>
+        <p class="lableValue">
+            {{ summaryData?.stockTransfer }}
+        </p>
+    </div>
+    <div class="subDiv">
+        <p class="lableHeader">
+            BOWSERS TO BOWSERS
+        </p>
+        <p class="lableValue">
+            {{ summaryData?.stockTransferFromBowsers }}
+        </p>
+    </div>
+    <div class="subDiv">
+        <p class="lableHeader">
+            TOTAL CONSUMPTION
+        </p>
+        <p class="lableValue">
+            {{ summaryData?.totalComsumption }}
+        </p>
+    </div>
+</div>

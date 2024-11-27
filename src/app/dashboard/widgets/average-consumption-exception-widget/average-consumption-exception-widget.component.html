@@ -1,0 +1,85 @@
+<div class="container">
+    <kendo-grid [data]="gridView" [scrollable]="'scrollable'" [height]="400" [pageSize]="size" [skip]="skip" 
+            [pageable]="false" [sortable]="true"
+            [loading]="loading"
+            (pageChange)="pageChange($event)" (sortChange)="sortChange($event)">
+            <ng-template kendoGridToolbarTemplate>
+                <div style="width:100%; display: flex; flex-flow: row;justify-content: space-between;align-items: center;">
+                    <h2 class="page-header">VEHICLE AVERAGE CONSUMPTION EXCEPTION</h2>
+                    <button style="align-self: flex-end;" type="button" kendoGridExcelCommand icon="file-excel">
+                    Export to Excel
+                    </button>
+                </div>
+            </ng-template>
+
+            <kendo-grid-column field="timestamp" title="Date Time" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="siteName" title="Site Name" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="terminalName" title="Terminal Name" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="vehicleName" title="Vehicle Name" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="vehicleLicenseNo" title="License Plate" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="tag_number" title="RFID No" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate  let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="tank_capacity" title="RFID Capacity" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate  let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-column field="quantity" title="Quantity" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate  let-column="column">
+                </ng-template>
+                <ng-template kendoGridCellTemplate let-dataItem>
+                    {{ dataItem.quantity | number : '1.2-2'}} 
+                </ng-template>    
+            </kendo-grid-column>
+            <kendo-grid-column field="message" title="Remarks" [width]="80">
+                <ng-template kendoGridFilterMenuTemplate let-column="column">
+                </ng-template>
+            </kendo-grid-column>
+            <kendo-grid-excel fileName="AverageExeptionReport.xlsx" [fetchData]="exportAllData.bind(this)">
+                <kendo-excelexport-column field="timestamp" title="Date Time" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="siteName" title="Site Name" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="terminalName" title="Terminal Name" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="vehicleName" title="Vehicle Name" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="vehicleLicenseNo" title="License plate" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="tag_number" title="RFID No" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="tank_capacity" title="RFID Capacity" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="quantity" title="Quantity" >
+                </kendo-excelexport-column> 
+
+                <kendo-excelexport-column field="message" title="Remarks" >
+                </kendo-excelexport-column> 
+            </kendo-grid-excel>
+
+        </kendo-grid>
+    </div>
+    

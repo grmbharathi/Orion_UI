@@ -1,0 +1,70 @@
+gridster{
+    background-color: #fff;
+    padding-bottom: 8px;
+    height: 140vh;
+}
+gridster-item{
+    border: 1px solid lightblue;
+}
+.widget-header {
+    background: var(--cds-alias-object-interaction-background-selected, var(--cds-global-color-blue-50, #e6f7ff))
+}
+    .footer-btn-icon {
+        color: white;
+        background-color: #e21d3e;
+        margin-right: 20px;
+        height: fit-content;
+        display: flex;
+        margin-top: 15px;
+    }
+    
+    .form-input-box {
+        display: flex;
+        padding: 10px;
+        align-items: flex-start;
+        font-weight: bold;
+
+        .form-kendo-label {
+            align-items: flex-start;
+            font-weight: bold;
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .form-btn-icon {
+            color: white;
+            background-color: #4fa7d5;
+            flex: 2;
+            width: 100%;
+        }
+
+        .form-field {
+            flex: 2;
+            padding: 0px 0px 0px 0px;
+            margin-top: 0px;
+
+            .form-text-box {
+                background-color: white;
+            }
+        }
+
+        .datePicker {
+            flex: 2;
+            padding: 0px 0px 0px 0px;
+            margin-top: 0px;
+
+            .form-text-box {
+                background-color: white;
+            }
+        }
+    }
+    .wrap {
+        display: block;
+        display: flex;
+        justify-content: space-between;
+    }
+.detail-view {
+    background: #f7f4f2;
+    display: inline-block;
+    width: 100%;
+}

@@ -1,0 +1,17 @@
+
+.dashboard-filter-container {
+    display: flex;
+    gap: 8px;
+}
+.dashboard-panel{
+    height: calc(100vh - 184px);
+}
+kendo-tilelayout {
+
+    background-color: lightgray;
+}
+
+.k-daterange-picker, .k-daterangepicker {
+    width: auto;
+    align-items: flex-start;
+}

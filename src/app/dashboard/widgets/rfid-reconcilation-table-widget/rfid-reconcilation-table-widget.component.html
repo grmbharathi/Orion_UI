@@ -1,0 +1,68 @@
+<div class="container">
+<div class="row">
+    <h2 class="page-header">RFID Issued</h2>
+</div>
+<kendo-grid [data]="gridView" [scrollable]="'scrollable'" [height]="230" [pageSize]="size" [skip]="skip" 
+        [pageable]="true" [sortable]="true"
+        [loading]="loading"
+        (pageChange)="pageChange($event)" (sortChange)="sortChange($event)">
+        <ng-template kendoGridToolbarTemplate>
+            <div class="k-textbox k-grid-search k-display-flex search-header" 
+            style="width:100%; display: flex; flex-flow: row;justify-content: space-between;align-items: center;">
+                <button style="margin-right: 20px;" type="button" kendoGridExcelCommand icon="file-excel">
+                    Export to Excel
+                </button>   
+            </div>
+        </ng-template>
+        <kendo-grid-column field="site.name" title="Site Name" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-column="column">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="fleetName" title="Vehicle Name" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-column="column">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="blockDate" title="Block Date" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-column="column">
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{ dataItem.blockDate | date:'dd/MM/YYYY' }}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="oldTagNumber" title="Old RFID" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-column="column">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="tagNumber" title="New RFID" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate  let-column="column">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="createdOn" title="Issue Date" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-column="column">
+            </ng-template>
+            <ng-template kendoGridCellTemplate let-dataItem>
+                {{ dataItem.approvedOn | date:'dd/MM/YYYY' }}
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="createdBy" title="Complainer/Requester" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate  let-column="column">
+            </ng-template>
+        </kendo-grid-column>
+        <kendo-grid-column field="requestFor" title="Remarks" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-column="column">
+            </ng-template>
+        </kendo-grid-column>
+
+        <ng-template kendoPagerTemplate let-totalPages="totalPages" let-currentPage="currentPage">
+            <kendo-pager-prev-buttons></kendo-pager-prev-buttons>
+            <kendo-pager-numeric-buttons [buttonCount]="5"></kendo-pager-numeric-buttons>
+            <kendo-pager-next-buttons></kendo-pager-next-buttons>
+            <kendo-pager-info></kendo-pager-info>
+            <kendo-pager-page-sizes [pageSizes]="[10, 25, 50, 100]"></kendo-pager-page-sizes>
+            Page: {{ currentPage }}
+        </ng-template>
+        <kendo-grid-messages [pagerItemsPerPage]="'Site per page'" [pagerItems]="'items'" [pagerOf]="'of'"
+            [pagerPage]="'custom Page text'">
+        </kendo-grid-messages>
+    </kendo-grid>
+</div>

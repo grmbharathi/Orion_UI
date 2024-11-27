@@ -1,0 +1,97 @@
+<div class="container-fluid">
+    <kendo-breadcrumb [items]="breadCrumItems"></kendo-breadcrumb>
+    <form class="k-form formClass" [formGroup]="form">
+        <div class="detail-view">
+            <div class="wrap">
+                <div class="k-hstack" layout="stretched">
+                    <div class="form-input-box" style="flex: auto;">
+                        <kendo-label text="Site:" class="form-kendo-label"></kendo-label>
+                        <kendo-dropdownlist class="form-field" [data]="siteData" [valueField]="'id'" [textField]="'name'"
+                            [filterable]="true" formControlName="site" (selectionChange)="siteSelectionChange($event)">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div class="form-input-box" style="flex: auto;">
+                        <kendo-label text="Material:" class="form-kendo-label"></kendo-label>
+                        <kendo-dropdownlist class="form-field" [data]="siteData" [valueField]="'id'" [textField]="'name'"
+                            [filterable]="true" formControlName="site" (selectionChange)="siteSelectionChange($event)">
+                        </kendo-dropdownlist>
+                    </div>
+                    <div class="form-input-box" style="flex: auto;">
+                        <kendo-label text="Equipment:" class="form-kendo-label"></kendo-label>
+                        <kendo-dropdownlist class="form-field" [data]="siteData" [valueField]="'id'" [textField]="'name'"
+                            [filterable]="true" formControlName="site" (selectionChange)="siteSelectionChange($event)">
+                        </kendo-dropdownlist>
+                    </div>
+
+                    <div class="form-input-box">
+                        <kendo-label text="From Date:" class="form-kendo-label"></kendo-label>
+                        <kendo-datepicker [format]="format" formControlName="fromDate" class="datePicker">
+                        </kendo-datepicker>
+                    </div>
+                    <div class="form-input-box">
+                        <kendo-label text="To Date:" class="form-kendo-label"></kendo-label>
+                        <kendo-datepicker [format]="format" formControlName="toDate" class="datePicker">
+                        </kendo-datepicker>
+                    </div>
+                </div>
+                <div class="k-hstack">
+                    <button kendoButton icon="check" class="footer-btn-icon" (click)="filterDashboard()" title="Apply"></button>
+                    <button kendoButton icon="reset" class="footer-btn-icon" (click)="resetFilter()" title="Reset"> </button>
+                    <button kendoButton icon="download" type="button" class="footer-btn-icon"  (click)="exportNewWorkbook()" title="Export To Exce"></button>     
+                </div>         
+            </div>
+        </div>
+    </form>
+</div>
+
+<div style="height: calc(100vh - 180px); overflow-x: hidden;overflow-y: auto;">
+
+    <gridster [options]="options">
+        <!-- Diesel Consumption Charts -->
+        <gridster-item cds-layout="p:sm" [item]="dashboard[0]">
+            <app-diesel-consumption-analysis-summary-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-diesel-consumption-analysis-summary-widget>
+        </gridster-item>
+        <gridster-item [item]="dashboard[1]" >
+            <app-diesel-consumption-site-vs-diesel-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-diesel-consumption-site-vs-diesel-widget>
+        </gridster-item>
+
+        <gridster-item [item]="dashboard[2]">
+            <app-sites-summary-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-sites-summary-widget>
+        </gridster-item>
+        <gridster-item [item]="dashboard[3]" >
+            <app-diesel-consumption-bowser-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-diesel-consumption-bowser-widget>
+        </gridster-item>
+        <gridster-item [item]="dashboard[4]">
+            <app-sites-months-widget  [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-sites-months-widget>
+        </gridster-item>
+        <gridster-item [item]="dashboard[5]">
+            <app-diesel-consumption-terminal-vs-diesel-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-diesel-consumption-terminal-vs-diesel-widget>
+        </gridster-item>
+
+        <gridster-item [item]="dashboard[6]">
+            <app-site-inventory [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-site-inventory>
+        </gridster-item>
+        <gridster-item [item]="dashboard[7]">
+            <app-site-terminals [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-site-terminals>
+        </gridster-item>
+        
+
+        
+
+        <!-- FTM charts 
+        <gridster-item [item]="dashboard[4]">
+            <app-ftm-station-to-bowser-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-ftm-station-to-bowser-widget>
+        </gridster-item>
+        <gridster-item [item]="dashboard[5]">
+            <app-ftm-bowser-to-vehicle-widget [id]="id" [fromDate]="fromDate" [toDate]="toDate"></app-ftm-bowser-to-vehicle-widget>
+        </gridster-item>
+-->
+    </gridster>
+    <div class="wrap-loader" *ngIf="loading">
+        <div class="example-item">
+            <div class="k-block">
+                <kendo-loader></kendo-loader>
+            </div>
+        </div>
+    </div>
+</div>

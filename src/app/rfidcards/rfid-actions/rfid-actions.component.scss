@@ -1,0 +1,127 @@
+.form-column-container {
+    display: block;
+    flex: 1;
+
+    .form-input-box {
+        display: flex;
+        padding: 10px;
+
+        .form-kendo-label {
+            align-items: flex-start;
+            font-weight: bold;
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .form-btn-icon {
+            color: white;
+            background-color: #4fa7d5;
+            flex: 2;
+            width: 100%;
+        }
+
+        .form-field {
+            flex: 2;
+            padding: 0px 0px 0px 0px;
+            margin-top: 0px;
+
+            .form-text-box {
+                background-color: white;
+            }
+        }
+    }
+}
+
+.form-notes {
+    padding: 10px;
+    align-items: flex-start;
+    font-weight: bold;
+}
+
+.form-footer-div {
+    display: flex;
+    width: 100%;
+    background: #f7f4f2;
+    padding: 15px;
+    justify-content: flex-start;
+    margin: 10px 10px 10px 0px;
+
+    .button-div {
+        display: flex;
+    }
+
+    .footer-btn-icon {
+        color: white;
+        background-color: #e21d3e;
+        margin-right: 20px;
+    }
+}
+
+.searchInput {
+    height: 25px !important;
+    text-indent: 0px;
+    width: 95%;
+    border-radius: 3px;
+    color: #3d3d3c;
+}
+.btn-icon {
+    color: white;
+    background-color: #e21d3e;
+    margin-right: 20px;
+}
+
+.treeview-alert {
+    text-align: center;
+    padding: 8px 0px 0px 0px;
+    font-size: 15px;
+}
+.sentForApprovalButton{
+    border-color: #e21d3e;
+    color: #ffffff;
+    background-color: #e21d3e;
+    border:none;
+    border-radius: 2px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    border-width: 1px;
+    border-style: solid;
+    font-size: 14px;
+    line-height: 1.4285714286;
+    font-family: "PT Sans";
+    text-align: center;
+    text-decoration: none;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    grid-gap: 4px;
+    gap: 4px;
+    vertical-align: middle;
+    -webkit-user-select: none;
+    user-select: none;
+    cursor: pointer;
+    outline: none;
+    -webkit-appearance: none;
+    position: relative;
+
+}
+.wrap{
+    display: flex;
+    align-items: center;
+    position: absolute;
+    z-index: 9;
+    background: rgba(250, 250, 250, 0.6);
+    width: 100vw;
+    height: 100vh;
+    top: 0px;
+    justify-content: center;
+    padding-bottom:120px;
+}
+.k-block {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 80px;
+    background: transparent;
+    border: none;
+  }

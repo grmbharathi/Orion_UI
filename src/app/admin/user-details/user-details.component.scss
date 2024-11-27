@@ -1,0 +1,80 @@
+.form-column-container {
+    display: block;
+    flex: 1;
+
+    .form-input-box {
+        display: flex;
+        padding: 10px;
+
+        .form-kendo-label {
+            align-items: flex-start;
+            font-weight: bold;
+            flex: 1;
+            padding-top: 4px;
+        }
+
+        .form-btn-icon {
+            color: white;
+            background-color: #4fa7d5;
+            flex: 2;
+            width: 100%;
+        }
+
+        .form-field {
+            flex: 2;
+            padding: 0px 0px 0px 0px;
+            margin-top: 0px;
+
+            .form-text-box {
+                background-color: white;
+            }
+        }
+    }
+}
+
+.content-detail-view {
+    margin-bottom:1px;
+}
+.formClass{
+    height: 525px; overflow-y: auto; overflow-x: hidden;
+}
+.page-header{
+    margin:0px 8px; font-size: 20px;
+}
+.form-footer-div {
+    display: flex;
+    width: 100%;
+    background: #f7f4f2;
+    padding: 15px;
+    justify-content: flex-start;
+    margin: 10px 10px 10px 0px;
+
+    .button-div {
+        display: flex;
+    }
+
+    .footer-btn-icon {
+        color: white;
+        background-color: #e21d3e;
+        margin-right: 20px;
+    }
+}
+
+.searchInput {
+    height: 25px !important;
+    text-indent: 0px;
+    width: 95%;
+    border-radius: 3px;
+    color: #3d3d3c;
+}
+.btn-icon {
+    color: white;
+    background-color: #e21d3e;
+    margin-right: 20px;
+}
+
+.treeview-alert {
+    text-align: center;
+    padding: 8px 0px 0px 0px;
+    font-size: 15px;
+}

@@ -1,0 +1,18 @@
+<div style="display: flex; gap:8px; text-align: center; margin-top :1vw;">
+    <div style="align-items: right; width:100%; vertical-align: middle;" >
+        <div>Coal:</div>
+        <h6 style="cursor: pointer;" title="View Transactions"  (click)="onClick('Coal')">
+            {{coal.value1 | number : '1.0-2'}} </h6>
+    </div>
+    <div style="align-items: right; width:100%; vertical-align: middle;" >
+        <div>OB:</div>
+        <h6 style="cursor: pointer;" title="View Transactions"  (click)="onClick('OB')">
+            {{ob.value1 | number : '1.0-2'}} </h6>
+    </div>
+    <div style="align-items: right; width:100%; vertical-align: middle;" >
+        <div>Auxiliary:</div>
+        <h6 style="cursor: pointer;" title="View Transactions"  (click)="onClick('Auxiliary')">
+            {{other.value1 | number : '1.0-2'}} </h6>
+    </div>
+</div>
+

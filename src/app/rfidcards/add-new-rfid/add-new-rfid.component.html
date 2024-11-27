@@ -1,0 +1,221 @@
+<div class="container-fluid" #appendTo>
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+        <form class="k-form formClass" [formGroup]="form">
+            <div class="content-detail-view">
+                <div class="form-container">
+                    <div class="form-column-container">
+                        <div class="form-input-box">
+                            <kendo-label text="Site:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <button kendoButton icon="search" class="form-btn-icon" (click)="openSiteDialog()">
+                                {{ selectedSite?.name }}
+                            </button>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Assets Id:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <button kendoButton icon="search" class="form-btn-icon" (click)="openAssetDialog()">
+                                {{ selectedAsset?.description }}</button>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="License Plate No:" class="form-kendo-label"></kendo-label>
+                            <kendo-textbox class="form-field" [readonly]="true" [value]="selectedAsset?.licenseNo">
+                            </kendo-textbox>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Fleet Name:" class="form-kendo-label"></kendo-label>
+                            <kendo-textbox class="form-field" [readonly]="true" [value]="selectedAsset?.fleetName">
+                            </kendo-textbox>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Certified Tank Capacity:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <kendo-formfield class="form-field">
+                                <kendo-textbox formControlName="tankCapacity" class="form-text-box" required>
+                                </kendo-textbox>
+                            </kendo-formfield>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Release Date:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                                <kendo-datepicker
+                                    [format]="format"
+                                    formControlName="releaseDate"
+                                    class="datePicker">
+                                </kendo-datepicker>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Expiry Date:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                                <kendo-datepicker
+                                    [format]="format"
+                                    formControlName="expiryDate"
+                                    class="datePicker">
+                                </kendo-datepicker>
+                        </div>
+
+                    </div>
+                    <div class="form-column-container">
+                        <div class="form-input-box">
+                            <kendo-label text="Request For:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <kendo-dropdownlist class="form-field" [data]="requestForRFID" [valueField]="'id'"
+                                [textField]="'name'" (selectionChange)="selectionRequestForRFID($event)">
+                            </kendo-dropdownlist>
+                        </div>
+                        <div class="form-input-box" *ngIf="!newRequestForRFID">
+                            <kendo-label text="Old RFID Tag No:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <kendo-formfield class="form-field">
+                                <kendo-textbox formControlName="oldRfidTagNo" class="form-text-box" required>
+                                </kendo-textbox>
+                                <!-- <kendo-formhint>Hint: 19 digit Old RFID Tag Number</kendo-formhint> -->
+                                <kendo-formerror>Error: 19 digit Tag Number is required</kendo-formerror>
+                            </kendo-formfield>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="RFID Tag No:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <kendo-formfield class="form-field">
+                                <kendo-textbox formControlName="rfidTagNo" class="form-text-box" required>
+                                </kendo-textbox>
+                                <!-- <kendo-formhint>Hint: 19 digit RFID Tag Number</kendo-formhint> -->
+                                <kendo-formerror>Error: 19 digit Tag Number is required</kendo-formerror>
+                            </kendo-formfield>
+                        </div>
+                        <div class="form-input-box" *ngIf="!newRequestForRFID">
+                            <kendo-label text="Block Date:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                                <kendo-datepicker
+                                    [format]="format"
+                                    formControlName="blockDate"
+                                    class="datePicker">
+                                </kendo-datepicker>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Card Layout:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <kendo-dropdownlist class="form-field" [data]="cardLayoutD" [valueField]="'id'"
+                                [textField]="'description'" [filterable]="true"
+                                (selectionChange)="cardLayoutselectionChange($event)"
+                                (filterChange)="handleFilterForCardLayout($event)">
+                            </kendo-dropdownlist>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Card Customer:" class="form-kendo-label"></kendo-label>
+                            <kendo-textbox class="form-field" [readonly]="true" [value]="selectedCardLayout?.customer">
+                            </kendo-textbox>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Card Number:" class="form-kendo-label"></kendo-label>
+                            <kendo-textbox class="form-field" [readonly]="true" [value]="selectedCardLayout?.number">
+                            </kendo-textbox>
+                        </div>
+                        <div class="form-input-box">
+                            <kendo-label text="Card System:" class="form-kendo-label">
+                                <span class="required-icon">&#42;</span>
+                            </kendo-label>
+                            <kendo-dropdownlist class="form-field" [data]="cardSystemD" [valueField]="'id'"
+                                [textField]="'name'" [filterable]="true"
+                                (selectionChange)="selectionChange($event)"
+                                (filterChange)="handleFilterForCardSystem($event)">
+                            </kendo-dropdownlist>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </form>
+        <div class="wrap" *ngIf="loading">
+            <div class="example-item">
+                <div class="k-block">
+                    <kendo-loader></kendo-loader>
+                </div>
+            </div>
+        </div>
+    <div class="form-footer-div">
+        <div class="button-div">
+            <button kendoButton icon="cancel" routerLink="/cards" class="footer-btn-icon">Cancel</button>
+            <button kendoButton icon="check" class="footer-btn-icon" (click)="saveRFID()">Save</button>
+        </div>
+    </div>
+</div>
+
+<app-site-selection [(open)]="siteDialogOpened" (siteSelectionchange)="onSiteSelectionchange($event)"></app-site-selection>
+<app-asset-selection [(open)]="assetDialogOpened" (assetSelectionchange)="onAssetSelectionchange($event)"></app-asset-selection>
+
+<!-- <kendo-dialog title="Select Site" *ngIf="siteDialogOpened" (close)="closeSiteDialog()" [minWidth]="250" [width]="450">
+    <kendo-grid [data]="gridView" [scrollable]="'scrollable'" [height]="475" [pageSize]="size"
+    [skip]="skip" [pageable]="true" (pageChange)="pageChange($event)"
+    [sortable]="true" (sortChange)="sortChange($event)" [loading]="loading"
+    filterable="menu" [filter]="filter" (filterChange)="filterChange($event)"
+    [selectable]="selectableSettings"
+    (selectionChange)="selectionChangeForSite($event)">
+
+        <ng-template kendoGridToolbarTemplate>
+            <div class="k-textbox k-grid-search k-display-flex search-header">
+                <span class="k-input-icon">
+                    <span class="k-icon k-i-search"></span>
+                    <i class="fa fa-angle-double-up"></i>
+                </span>
+                <kendo-textbox autocomplete="off" #siteSearchInput placeholder="Search..." title="Search..."
+                    class="search-input txtSearchString"></kendo-textbox>
+            </div>
+        </ng-template>
+        <kendo-grid-checkbox-column></kendo-grid-checkbox-column>
+        <kendo-grid-column field="name" title="Name" [width]="80">
+            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
+                let-filterService="filterService">
+                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
+                [filterService]="filterService" operator="startswith">
+                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
+                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
+                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
+                </kendo-grid-string-filter-menu>
+            </ng-template>
+        </kendo-grid-column>
+    </kendo-grid>
+    <kendo-dialog-actions>
+        <div class="dialog-action-btn">
+            <div class="btn-div">
+                <button kendoButton icon="cancel" (click)="closeSiteDialog()" class="btn-icon">Cancel</button>
+                <button kendoButton icon="check" (click)="closeSiteDialog()" class="btn-icon">Update</button>
+            </div>
+        </div>
+    </kendo-dialog-actions>
+</kendo-dialog> -->
+<!-- <kendo-dialog title="Select Asset" *ngIf="assetDialogOpened" (close)="closeAssetDialog()" [minWidth]="250"
+    [width]="450">
+    <div class="k-textbox k-grid-search k-display-flex search-header">
+        <span class="k-input-icon">
+            <span class="k-icon k-i-search"></span>
+            <i class="fa fa-angle-double-up"></i>
+        </span>
+        <kendo-textbox #assetSearchInput autocomplete="off" placeholder="Search..." title="Search..."
+            class="search-input searchInput" ></kendo-textbox>
+    </div>
+    <kendo-treeview [nodes]="assetData" textField="description" [kendoTreeViewCheckable]="{ mode: 'single' }"
+        [checkBy]="'description'" (checkedChange)="handleAssetChecking($event)" kendoTreeViewCheckable>
+    </kendo-treeview>
+    <div *ngIf="assetData.length==0" class="treeview-alert">
+        No records.
+    </div>
+    <kendo-dialog-actions>
+        <div class="dialog-action-btn">
+            <div class="btn-div">
+                <button kendoButton icon="cancel" (click)="closeAssetDialog()" class="btn-icon">Cancel</button>
+                <button kendoButton icon="check" (click)="closeAssetDialog()" class="btn-icon">Update</button>
+            </div>
+        </div>
+    </kendo-dialog-actions>
+</kendo-dialog> -->

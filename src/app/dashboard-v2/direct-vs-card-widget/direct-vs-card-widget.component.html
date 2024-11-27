@@ -1,0 +1,48 @@
+<div style="display: flex; gap:18px; text-align: center;">
+    <div style="align-items: right; width:100%; vertical-align: middle;" >
+        <div>RFID Cards:</div>
+        <h6  title="View Transactions" >
+            {{card.value1 | number : '1.2'}} </h6>
+    </div>
+    <div style="align-items: right; width:100%; vertical-align: middle;" >
+        <div>Proximity Cards:</div>
+        <h6 style="cursor: pointer; display: flex;" title="View Details"  (click)="onClick(2)">
+            {{direct.value1 | number : '1.2'}}
+            <span class="k-color-error k-icon k-i-info k-icon-sm"></span>
+        </h6>
+    </div>
+    <h6 style="cursor: pointer; position: top; top:10px; right: 10px; font-size: 24px;" 
+    title="Help" kendoTooltip [tooltipTemplate]="template" position="bottom">
+    <span class="k-color-blue k-icon k-i-help k-icon-sm"></span>
+    </h6>
+</div>
+
+<ng-template #template let-anchor>
+    <div class="popup-content">
+        <p style="padding-left: 6px;">
+            Dispensed from Total Transaction counts, Fueling via RFID and Proximity & Mining Category type         
+            <li>Transaction Count: Shows the number of transactions along with Quantity in KLtr.</li>
+            <li> RFID Cards : Diesel Dispensed Qty in KLtr using RFID Tag’s. (RFID Tag fixed on Vehicle Tank with
+                identification of vehicle/Asset).</li>
+            <li > Proximity Card: Diesel Dispensed QTY in KLtr using Proximity (Proximity card is given to each
+                bowser as a Master card. This card will be used to fuel the equipment if RFID is not installed).</li>
+            <li > Mining Category Type: Coal, Over Burden (OB) and Auxiliary fuel dispensed in KLtr. </li>
+            <li>
+                equipment's are mapped with mining category (This details of mining categories will be configured in
+                Vehicle configuration).</li>
+          
+         </p>
+    </div>
+
+</ng-template>
+
+<app-proximity-card-by-qty-range-widget 
+    [id]="" 
+    [stations]="stations"
+    [equipmentTypes]="equipmentTypes"
+    [materials]="materials"
+    [fromDate]="fromDate"
+    [toDate]="toDate"
+    [(open)]="dialogOpened" 
+    (onSelect)="onCardSelect($event)">
+</app-proximity-card-by-qty-range-widget>

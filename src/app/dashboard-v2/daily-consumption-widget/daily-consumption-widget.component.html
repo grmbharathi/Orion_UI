@@ -1,0 +1,61 @@
+    <kendo-stockchart style="height: 240px;"  [seriesColors]="[ '#006DB6', '#8E278F']"
+    (navigatorFilter)="onNavigatorFilter($event)">
+      <kendo-chart-title text="Dispensed (Daily)">
+      </kendo-chart-title>
+      <kendo-chart-value-axis>
+        <kendo-chart-value-axis-item  [majorUnit]="10000"
+        [plotBands]="valuePlotBand">
+          <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
+        </kendo-chart-value-axis-item>
+      </kendo-chart-value-axis>
+
+      <kendo-chart-series autoFit="true">
+        <kendo-chart-series-item
+          type="column"
+          [data]="data"
+          field="value"
+          categoryField="date"
+          meanField= "value"
+          missingValues = "interpolate"
+        >
+        </kendo-chart-series-item>
+
+      </kendo-chart-series>
+      <kendo-chart-navigator>
+
+        <kendo-chart-navigator-select
+         [from]="fromDate"
+          [to]="toDate"
+          >
+        </kendo-chart-navigator-select>
+
+        <kendo-chart-navigator-series>
+          <kendo-chart-navigator-series-item
+            type="area"
+            [data]="navData"
+            field="value"
+            categoryField="date"
+            color='#006DB6'
+            missingValues = "interpolate"
+          >
+          </kendo-chart-navigator-series-item>
+        </kendo-chart-navigator-series>
+      </kendo-chart-navigator>
+    </kendo-stockchart>
+    <div style="margin-top: 3px; text-align: center;">Date Slider
+    </div>
+    <h6 style="cursor: pointer; position: absolute; top: 1px; right: 10px; font-size: 24px;" 
+    title="Help"  kendoTooltip [tooltipTemplate]="template">
+      <span class="k-color-blue k-icon k-i-help k-icon-sm"></span>
+    </h6>  
+<ng-template #template let-anchor>
+      <div class="popup-content">
+        <p style="padding-left: 6px;">
+          Daily Dispensed
+         <li> This bar chart represents daily dispensed quantity in KLtr.</li>
+         <li> This also calculate the average dispensed quantity in selected period.</li>
+         <li> This also provided selection of days by sliding dots in the graph.</li>       
+        </p>
+      </div>
+</ng-template>
+    

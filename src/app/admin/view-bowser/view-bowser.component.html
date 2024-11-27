@@ -1,0 +1,45 @@
+<div class="container">
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+    <div class="content-detail-view" style="overflow: auto;">
+        <div class="form-container">
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="Bowser Name:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="bowserDetails?.name"></kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Terminal:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="bowserDetails?.terminal?.description">
+                    </kendo-textbox>
+                </div>
+
+            </div>
+
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="Site:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="bowserDetails?.site?.name">
+                    </kendo-textbox>
+                </div>
+                
+                <div class="form-input-box">
+                    <kendo-label text="RFID Tag number:" class="form-kendo-label"></kendo-label>
+                    <div  class="k-column k-text-right" orientation="vertical">
+                        <kendo-chip
+                            *ngFor="let card of bowserDetails?.cards"
+                            [label]="card.tagNumber"
+                            [removable]="false"
+                        >
+                      </kendo-chip>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-footer-div">
+        <div class="button-div">
+            <button kendoButton icon="cancel" routerLink="/admin/bowsers" class="footer-btn-icon">GO BACK</button>
+        </div>
+    </div>
+</div>

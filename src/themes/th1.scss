@@ -1,0 +1,76 @@
+$border-radius: 2px;
+$primary: #e1173f;
+$secondary: #4ca3cf;
+$info: #3e80ed;
+$success: #5ec232;
+$warning: #fdce3e;
+$error: #d51923;
+$body-text: #424242;
+$body-bg: #ffffff;
+$headings-text: #272727;
+$subtle-text: #666666;
+$disabled-text: #8f8f8f;
+$component-text: #424242;
+$component-bg: #fff;
+$base-text: #424242;
+$base-bg: #fafafa;
+$hovered-text: #424242;
+$hovered-bg: #ececec;
+$selected-text: #ffffff;
+$selected-bg: #e1173f;
+$button-text: #424242;
+$button-bg: #f5f5f5;
+$link-text: #e1173f;
+$link-hover-text: #e1173f;
+$series-a: #ff6358;
+$series-b: #ffd246;
+$series-c: #78d237;
+$series-d: #28b4c8;
+$series-e: #2d73f5;
+$series-f: #aa46be;
+
+$header-bg: #3d3d3c;
+$header-text: #ffffff;
+$grid-border: #ffffff;
+
+$font-family: 'PT Sans';
+$font-family-sans-serif: 'PT Sans', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+$input-bg: #fff;
+
+$calendar-header-bg: #8f8f8f;
+
+@import "bootstrap/scss/bootstrap.scss";
+@import "@progress/kendo-theme-default/dist/all.scss";
+
+.k-drawer-items,
+.k-drawer-items ul {
+  height: calc(90vh - 140px);
+}
+
+.k-list .k-item:focus, .k-list .k-item.k-state-focused, .k-list-optionlabel:focus, .k-list-optionlabel.k-state-focused {
+  box-shadow: inset 0 0 0 0px rgb(0 0 0 / 12%);
+}
+
+.k-button {
+  margin: 0px 5px;
+}
+
+.k-form-horizontal .k-form-field > .k-label, .k-form-horizontal .k-form-field
+> kendo-label, .k-form-horizontal .k-form-field > .k-form-label {
+  align-items: flex-start;
+  font-weight: bold;
+
+}
+
+.k-card-body {
+  padding: 4px 4px;
+}
+
+.k-tabstrip-content, .k-tabstrip > .k-content {
+  //padding: 0px !important;
+}
+
+.k-tabstrip {
+  height: calc(100vh - 65px);
+  overflow: hidden;
+}

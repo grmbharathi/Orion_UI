@@ -1,0 +1,22 @@
+<kendo-chart style="height: 100%;">
+    <kendo-chart-title text="FTM Station to Bowser"></kendo-chart-title>
+
+    <kendo-chart-category-axis>
+      <kendo-chart-category-axis-item
+        [categories]="gData.categories"
+        >
+
+        <kendo-chart-category-axis-item-labels >
+        </kendo-chart-category-axis-item-labels>
+  
+      </kendo-chart-category-axis-item>
+    </kendo-chart-category-axis>
+    <kendo-chart-series>
+      <kendo-chart-series-item *ngFor='let item of gData?.seriesData'
+        type='column' [data]='item.data' [name]='item.name'>
+
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+  </kendo-chart>

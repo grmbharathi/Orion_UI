@@ -1,0 +1,92 @@
+<div class="container-fluid" #appendTo>
+  <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>
+  <form class="k-form formClass" [formGroup]="form">
+    <div class="content-detail-view">
+      <div class="row">
+        <h2 class="page-header">Site Details</h2>
+      </div>
+      <div class="form-container">
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="Name:" class="form-kendo-label">
+              <span class="required-icon">&#42;</span>
+            </kendo-label>
+            <kendo-formfield class="form-field">
+              <kendo-textbox formControlName="name" required>
+              </kendo-textbox>
+              <kendo-formerror>Error: Name is required</kendo-formerror>
+            </kendo-formfield>
+          </div>
+        </div>
+        <div class="form-column-container"></div>
+      </div>
+    </div>
+    <div class="content-detail-view">
+      <div class="row">
+        <h2 class="page-header">Address</h2>
+      </div>
+      <div class="form-container">
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="House Number:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="houseNumber">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="Address Line:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="addressLine1">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="Country:" class="form-kendo-label"></kendo-label>
+            <kendo-dropdownlist class="form-field"
+                                [data]="countryD"
+                                [textField]="'name'"
+                                [valueField]="'id'"
+                                [filterable]="true"
+                                (selectionChange)="selectionChange($event)"
+                                (filterChange)="handleFilter($event)"
+            ></kendo-dropdownlist>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="ZipCode:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="zipCode">
+            </kendo-textbox>
+          </div>
+        </div>
+        <div class="form-column-container">
+          <div class="form-input-box">
+            <kendo-label text="Street:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="street">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="City:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="city">
+            </kendo-textbox>
+          </div>
+          <div class="form-input-box">
+            <kendo-label text="State:" class="form-kendo-label"></kendo-label>
+            <kendo-textbox class="form-field" formControlName="state">
+            </kendo-textbox>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </form>
+  <div class="wrap" *ngIf="loading">
+    <div class="example-item">
+      <div class="k-block">
+        <kendo-loader></kendo-loader>
+      </div>
+    </div>
+  </div>
+
+  <div class="form-footer-div">
+    <div class="button-div">
+      <button kendoButton icon="cancel" routerLink="/admin/sites" class="footer-btn-icon">Cancel</button>
+      <button kendoButton icon="check" class="footer-btn-icon" (click)="saveSite()">Save</button>
+    </div>
+  </div>
+</div>

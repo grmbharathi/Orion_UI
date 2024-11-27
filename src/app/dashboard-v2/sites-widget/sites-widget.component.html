@@ -1,0 +1,16 @@
+<kendo-chart style="height: 100%;" >
+    <kendo-chart-title text="Consumption Site wise"></kendo-chart-title>
+    <kendo-chart-legend position="bottom"></kendo-chart-legend>
+    <kendo-chart-series>
+      <kendo-chart-series-item 
+        type='pie'
+        [spacing]="0"
+        [data]='data' [name]='series[0].name'
+        categoryField="label"
+        field="value1"
+        [labels]='{ visible: true}'>
+        <kendo-chart-series-item-tooltip >
+        </kendo-chart-series-item-tooltip>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+  </kendo-chart>

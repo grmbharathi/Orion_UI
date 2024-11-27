@@ -1,0 +1,63 @@
+.container-fluid {
+    padding-right: 15px;
+    margin-right: auto;
+    margin-left: auto;
+  }
+  
+  #header-logo {
+    content: url('^assets/images/adani-logo.png');
+    max-width: 160px;
+    max-height: 50px;
+  }
+  
+  .hectronic-logo img {
+    border-radius: 5px;
+  }
+  
+  .navbar.navbar-default {
+    height: 120px;
+    width: 100%;
+  //  border-bottom: 3px solid #8e278f;
+  }
+.strip {
+  height: 5px;
+  background: linear-gradient(to right, rgba(0,109,182,1) 0%, rgba(142,39,143,1) 50%, rgba(240,76,35,1) 100%);
+}
+.strip2 {
+  height: 3px;
+  background: rgb(0,109,182);
+  background: linear-gradient(90deg, rgba(0,109,182,1) 0%, rgba(142,39,143,1) 50%, rgba(240,76,35,1) 100%);
+}
+  
+  img {
+    vertical-align: middle;
+  }
+  
+  .hectronic-logo {
+    margin: 0px 15px 0px;
+    float: left;
+  }
+  
+  .navbar.navbar-default,
+  section.navbar-section {
+   // background: url('^assets/images/header.jpg') !important;
+    height: 60px;
+  }
+  
+  .main-title{
+      margin-top: 5px;
+      font-size: 25px;
+      margin-left: 25vw;
+      color: rgb(114, 31, 114)
+    }
+    
+  .sub-title{
+    margin-top: 15px;
+    font-size: 20px;
+    color: rgb(114, 113, 113)
+
+  }
+
+  .navbar-header{
+    display: flex;
+  }

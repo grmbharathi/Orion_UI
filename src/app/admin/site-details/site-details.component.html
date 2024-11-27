@@ -1,0 +1,88 @@
+<div class="container">
+    <kendo-breadcrumb [items]="breadCrumItems" (itemClick)="onBreadCrumbItemClick($event)"></kendo-breadcrumb>    
+    <form class="k-form formClass" [formGroup]="form">
+    <div class="content-detail-view">
+        <div class="row">
+            <h2 class="page-header">Site Details</h2>
+        </div>
+            <div class="form-container">
+                <div class="form-column-container">
+                    <div class="form-input-box">
+                        <kendo-label text="Name:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.name">
+                        </kendo-textbox>
+                    </div>
+                </div> 
+                <div class="form-column-container">
+                    <div class="form-input-box">
+                        <kendo-label text="Code:" class="form-kendo-label"></kendo-label>
+                        <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.code">
+                        </kendo-textbox>
+                    </div>
+                </div> 
+            </div>
+
+            <div class="form-column-container">
+                <div class="form-input-box col-6">
+                    <kendo-label text="Managers' Emails (comma separated):" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.managerEmailIds">
+                    </kendo-textbox>
+                </div>
+            </div>
+    </div>
+
+    <div class="content-detail-view">
+        <div class="row">
+            <h2 class="page-header">Address</h2>
+        </div>
+        <div class="form-container">
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="House Number:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.address?.houseNumber">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Address Line:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.address?.addressLine1">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="Country:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.address?.country?.name">
+                    </kendo-textbox>
+                </div>
+                
+                <div class="form-input-box">
+                    <kendo-label text="ZipCode:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.address?.zipCode">
+                    </kendo-textbox>
+                </div>
+            </div>
+            <div class="form-column-container">
+                <div class="form-input-box">
+                    <kendo-label text="Street:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.address?.street">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="City:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.address?.city">
+                    </kendo-textbox>
+                </div>
+                <div class="form-input-box">
+                    <kendo-label text="State:" class="form-kendo-label"></kendo-label>
+                    <kendo-textbox class="form-field" [readonly]="true" [value]="siteDetails?.address?.state">
+                    </kendo-textbox>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</form>
+    <div class="form-footer-div">
+        <div class="button-div">
+            <button kendoButton icon="cancel" routerLink="/admin/sites" class="footer-btn-icon">GO BACK</button>
+        </div>
+    </div>      
+</div>

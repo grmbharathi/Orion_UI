@@ -1,0 +1,74 @@
+<div style="text-align: center; font-size: larger;">
+  <img width="32" height="32" src="./assets/images/tank-wagon-2.svg"/>
+  Bowserwise Dispensed</div>
+  <div class="y-axis-title" >K-Liters</div>
+<div style="display: flex;">
+  <kendo-chart style="height: 100%;" [seriesColors]="['#8E278F', '#006DB6']" 
+    (seriesClick)="onSeriesClick($event)"
+    [ngClass]="{ 'hand-cursor': isOverSeries }"
+    (seriesOver)="isOverSeries = true"
+    (seriesLeave)="isOverSeries = false"
+    majorGridLines="{visible:false}">
+    <kendo-chart-legend [visible]="false" position="bottom" orientation="horizontal">
+    </kendo-chart-legend>
+
+    <kendo-chart-category-axis>
+    <kendo-chart-category-axis-item
+      [categories]="categories" [majorGridLines]="{visible:false}">
+
+      <kendo-chart-category-axis-item-labels >
+      </kendo-chart-category-axis-item-labels>
+
+    </kendo-chart-category-axis-item>
+    </kendo-chart-category-axis>
+    <kendo-chart-value-axis>
+      <kendo-chart-value-axis-item >
+        <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
+      </kendo-chart-value-axis-item>
+    </kendo-chart-value-axis>
+    <kendo-chart-series>
+      <kendo-chart-series-item 
+        type='column'
+        [spacing]="0.25"
+        field="value2"
+        [data]='data'
+         
+        >
+        <kendo-chart-series-item-labels [visible]="true" 
+        position="insideEnd"
+        [content]="seriesLabel"></kendo-chart-series-item-labels>
+      </kendo-chart-series-item>
+    </kendo-chart-series>
+
+    <kendo-chart-tooltip [shared]="true">
+      <ng-template
+        kendoChartSharedTooltipTemplate
+        let-category="category"
+        let-points="points"
+      >
+        <div *ngFor="let point of points">
+          {{ point.dataItem.label  }} : {{ point.value }} Ltr
+        </div>
+        
+      </ng-template>
+    </kendo-chart-tooltip>
+  </kendo-chart>
+<h6 style="cursor: pointer; position: absolute; top: 1px; right: 10px; font-size: 24px;" 
+title="Help" kendoTooltip [tooltipTemplate]="template">
+  <span class="k-color-blue k-icon k-i-help k-icon-sm"></span>
+</h6>
+
+<ng-template #template let-anchor>
+  <div class="popup-content">
+    <p style="padding-left: 6px;">
+       Bowser Dispensed details
+       <li>All or individual Bowser wise dispensed graphs can be viewed.</li>
+      <li>Non selected Bowser will be gyred out.</li>
+      <li>Click on the bar will drill down the dashboard for the selected bowser.
+        All other graphs like Transaction count, RFID, Proximity, Equipment Category and Top 10 Assets, will
+      automatically show the data of selected bowser.</li>
+      
+    </p>
+  </div>
+</ng-template>
+</div>

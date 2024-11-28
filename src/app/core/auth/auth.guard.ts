@@ -1,20 +1,23 @@
 import { Injectable } from '@angular/core';
 import { CanActivate, Router } from '@angular/router';
 import { OAuthService } from 'angular-oauth2-oidc';
+import { Observable } from "rxjs";
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class AuthGuard implements CanActivate {
   constructor(private router: Router, private oauthService: OAuthService) {}
 
-  canActivate() {
-    if (
-      this.oauthService.hasValidAccessToken() &&
-      this.oauthService.hasValidIdToken()
-    ) {
-      return true;
-    } else {
-      //this.router.navigate(['/login', { login: true }]);
-      return true;
-    }
+  canActivate(): Observable<boolean> | Promise<boolean> | boolean {
+    return this.oauthService.loadDiscoveryDocumentAndTryLogin().then(() =>{
+      if (this.oauthService.hasValidAccessToken()) {
+        return true;
+      } else {
+        this.oauthService.initCodeFlow();
+        return false;
+      }
+    })
+
   }
 }

@@ -5,8 +5,8 @@
   //window.__env.CONTEXT= "/orion";
   window.__env.CONTEXT= "/";
   window.__env.authCodeFlowConfig = {
-    issuer: 'http://localhost:8080/realms/hectronic',
-    "clientId": 'orion',
+    issuer: 'http://3.66.72.173:8080/realms/adani-fms',
+    "clientId": 'adani-fms',
     "responseType": 'code',
     "showDebugInformation": true,
     "requireHttps": false,

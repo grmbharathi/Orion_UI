@@ -1,6 +1,6 @@
 {
   "/api": {
-    "target": "http://localhost:8081/orion/api",
+    "target": "http://3.66.72.173:8081/orion/api",
     "secure": false,
     "logLevel": "debug",
     "pathRewrite": {"^/api" : ""}

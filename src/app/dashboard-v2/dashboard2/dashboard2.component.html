@@ -6,14 +6,14 @@
                                    [(ngModel)]="selectedSites"></kendo-multiselect>
             </kendo-label>
         </kendo-formfield>
-        <kendo-formfield style="width: 15%;">
+        <kendo-formfield style="width: 40%;">
             <kendo-label text="Bowsers:">
                 <kendo-multiselect #stationsSelectField
                                    [textField]="'name'" [valueField]="'id'"
                                    [data]="stations" [ngModel]="selectedStations"></kendo-multiselect>
             </kendo-label>
         </kendo-formfield>
-        <kendo-formfield style="width: 15%;">
+        <kendo-formfield style="width: 25%;">
             <kendo-label text="Material:">
                 <kendo-multiselect #materials [data]="materialTypes" [ngModel]="selectedMaterials"></kendo-multiselect>
             </kendo-label>
@@ -39,7 +39,7 @@
     <div style="text-align: right;"> * Numbers in KLtr</div>
 </div>
 <div class="dashboard-panel">
-    <kendo-tilelayout style="gap: 2px; padding: 0px;" [columns]="8" [rowHeight]="90" [resizable]="true"
+    <kendo-tilelayout style="gap: 12px; padding: 0px;" [columns]="8" [rowHeight]="90" [resizable]="true"
                       [reorderable]="true">
         <kendo-tilelayout-item [col]="1" [row]="1" [colSpan]="3" [rowSpan]="5">
             <kendo-tilelayout-item-body>

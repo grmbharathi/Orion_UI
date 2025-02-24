@@ -31,8 +31,8 @@ export class AssetsStatsWidgetComponent implements OnInit {
   }
   ngOnChanges(changes: SimpleChange) {
     console.log(changes);
-      this.fetchData(this.id?this.id:'',this.fromDate, this.toDate);
-      this.fetchDailyData(this.id?this.id:'',this.fromDate, this.toDate);
+      this.fetchData(this.id? this.id: '',this.fromDate, this.toDate);
+      this.fetchDailyData(this.id? this.id:'',this.fromDate, this.toDate);
   }
 
   fetchData(siteId:any,fromDate:any, toDate:any){

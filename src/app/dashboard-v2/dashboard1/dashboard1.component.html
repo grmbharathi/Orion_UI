@@ -2,8 +2,17 @@
     <div class="dashboard-filter-container ">
         <kendo-formfield style="width: 15%;">
             <kendo-label text="Site:">
-                <kendo-multiselect [data]="sites" [textField]="'name'" [valueField]="'id'"
-                                   [(ngModel)]="selectedSites"></kendo-multiselect>
+                <kendo-dropdownlist
+                        [data]="sites"
+                        [textField]="'name'"
+                        [valueField]="'id'"
+                        [filterable]="false"
+                        [defaultItem]="selectedSites"
+                        [ngModel]="selectedSites"
+                        (valueChange)="onSitesSelectionChange($event)"
+                >
+                </kendo-dropdownlist>
+
             </kendo-label>
         </kendo-formfield>
         <kendo-formfield style="width: 15%;">
@@ -61,7 +70,7 @@
 
         <kendo-tilelayout-item [col]="1" [row]="1" [colSpan]="1" [rowSpan]="1">
             <kendo-tilelayout-item-body>
-                <app-assets-stats-widget [id]=undefined
+                <app-assets-stats-widget [id]="id"
                                          [stations]="selectedStations"
                                          [equipmentTypes]="selectedEquipmentTypes"
                                          [materials]="selectedMaterials"
@@ -70,12 +79,10 @@
                 </app-assets-stats-widget>
             </kendo-tilelayout-item-body>
         </kendo-tilelayout-item>
-
-
                         <kendo-tilelayout-item [col]="2" [row]="1" [colSpan]="1" [rowSpan]="1">
                             <kendo-tilelayout-item-body>
                                 <app-direct-vs-card-widget
-                                [id]="undefined"
+                                [id]="id"
                                 [stations]="selectedStations"
                                 [equipmentTypes]="selectedEquipmentTypes"
                                 [materials]="selectedMaterials"
@@ -89,7 +96,7 @@
             <kendo-tilelayout-item-body>
 
                 <app-coal-vs-ob-widget
-                        [id]="undefined"
+                        [id]="id"
                         [stations]="selectedStations"
                         [equipmentTypes]="selectedEquipmentTypes"
                         [materials]="selectedMaterials"
@@ -103,7 +110,7 @@
         <kendo-tilelayout-item [col]="3" [row]="1" [colSpan]="2" [rowSpan]="2">
             <kendo-tilelayout-item-body>
                 <app-diesel-consumption-bowser-widget
-                        [id]="undefined"
+                        [id]="id"
                         [stations]="selectedStations"
                         [equipmentTypes]="selectedEquipmentTypes"
                         [materials]="selectedMaterials"
@@ -117,7 +124,7 @@
         <kendo-tilelayout-item [col]="5" [row]="1" [colSpan]="2" [rowSpan]="5">
             <kendo-tilelayout-item-body>
                 <app-equipment-types-widget
-                        [id]="undefined"
+                        [id]="id"
                         [stations]="selectedStations"
                         [equipmentTypes]="selectedEquipmentTypes"
                         [materials]="selectedMaterials"
@@ -130,7 +137,7 @@
         <kendo-tilelayout-item [col]="7" [row]="1" [colSpan]="2" [rowSpan]="5">
             <kendo-tilelayout-item-body>
                 <app-top-assets-widget
-                        [id]="undefined"
+                        [id]="id"
                         [stations]="selectedStations"
                         [equipmentTypes]="selectedEquipmentTypes"
                         [materials]="selectedMaterials"
@@ -142,7 +149,7 @@
         <kendo-tilelayout-item [col]="1" [row]="3" [colSpan]="4" [rowSpan]="3">
             <kendo-tilelayout-item-body>
                 <app-daily-consumption-widget
-                        [id]="undefined"
+                        [id]="id"
                         [stations]="selectedStations"
                         [equipmentTypes]="selectedEquipmentTypes"
                         [materials]="selectedMaterials"

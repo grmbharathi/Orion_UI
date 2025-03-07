@@ -15,7 +15,7 @@ import {DashboardService} from 'src/app/dashboard/dashboard.service';
 })
 export class Dashboard1Component implements OnInit {
 
-    public sites: Array<{ id: string, name: string }> = [];
+    public sites: Array<{ id: string, name: string }> = [{ id: '', name: 'All'}];
     public id!: string;
     public selectedSites: {id:string, name: string} = { id: '', name: 'All'}
 
@@ -101,9 +101,7 @@ export class Dashboard1Component implements OnInit {
         this.maxDate = moment().toDate();
 
         this.dashboardService.getSitesData().pipe(take(1)).subscribe(res => {
-          this.sites = res;
-          console.log("All Sites:", this.sites);
-          console.log("Selected Default:", this.selectedSites);
+          this.sites.push(...res);
         });
 
         const res: any = await this.dashboardService.getStationsData().pipe(take(1)).toPromise();
@@ -199,10 +197,8 @@ export class Dashboard1Component implements OnInit {
     }
 
     public onSitesSelectionChange(site: any): void {
-      console.log("Changed Sites:", site);
       this.selectedSites = site;
       this.id = site?.id;
-      console.log("Selected Site:", this.id);
       this.router.navigate(['/dashboard'], { queryParams: {siteId: site.id },
         queryParamsHandling: 'merge'
       });
@@ -256,8 +252,6 @@ export class Dashboard1Component implements OnInit {
     }
 
     dateChanged(e: { from: Date, to: Date }) {
-        // console.log("dateChanged >>>>>>",e);
-        // console.log("dateChanged >>>>>>",moment(e.from).format('yyyy-MM-DD'));
         this.router.navigate(['/dashboard'], {
             queryParams:
                 {

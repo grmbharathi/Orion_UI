@@ -51,8 +51,8 @@ export class DailyConsumptionWidgetComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChange) {
-    this.fetchNavData();
-   this.fetchData(this.id,this.fromDate, this.toDate);
+      // this.fetchNavData();
+      this.fetchData(this.id, this.fromDate, this.toDate);
   }
   
   public onNavigatorFilter(e: NavigatorFilterEvent): void {
@@ -63,7 +63,7 @@ export class DailyConsumptionWidgetComponent implements OnInit {
   }
   fetchData(siteId:any,fromDate:any, toDate:any){
     this.dashboardService.fetchDailyConsumption(
-      siteId,
+      siteId || '',
       this.stations,
       this.equipmentTypes,
       this.materials,
@@ -95,7 +95,7 @@ export class DailyConsumptionWidgetComponent implements OnInit {
   }
   fetchNavData(){
     this.dashboardService.fetchDailyConsumption(
-      this.id||'',
+      this.id || '',
       this.stations,
       this.equipmentTypes,
       this.materials,
@@ -111,8 +111,7 @@ export class DailyConsumptionWidgetComponent implements OnInit {
   }
   
   ngOnInit(): void {
-    console.log("ngOnInit>>>>>>>>>>>",this.fromDate, this.toDate);
-    
+    console.log("ngOnInit>>>>>>>>>>>", this.fromDate, this.toDate);
   }
   valueAxisLabel(e:any) {
     return (e.value/1000).toFixed(0) + "";

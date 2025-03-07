@@ -56,7 +56,7 @@ export class AssetsStatsWidgetComponent implements OnInit {
 
   fetchDailyData(siteId:any,fromDate:any, toDate:any){
     this.dashboardService.fetchDailyConsumption(
-      siteId,
+      siteId || '',
       this.stations,
       this.equipmentTypes,
       this.materials,

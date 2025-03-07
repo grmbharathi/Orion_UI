@@ -30,16 +30,22 @@ export class AppComponent {
     checkLogin(){
         this.oauthService.events.subscribe(e => {
             console.log("OAUTH EVENT:", e);
+            if (e.type === 'token_received' || e.type === 'token_refreshed') {
+                this.loadUserProfile();
+            }
         });
-        this.oauthService.loadDiscoveryDocumentAndTryLogin().then(()=>{
+
+        this.oauthService.loadDiscoveryDocumentAndTryLogin().then(() => {
             if(this.oauthService.hasValidAccessToken()) {
-                // Token is valid, proceed with silent refresh and fetch user profile
+                console.log("User is authenticated, loading profile...")
                 this.oauthService.setupAutomaticSilentRefresh();
                 this.loadUserProfile();
             } else {
-                // Token is not valid, initiate login flow
+                console.log("No valid token, redirecting to login...")
                 this.oauthService.initCodeFlow();
             }
+        }).catch(error => {
+            console.error("Error during login check ", error);
         });
     }
 

@@ -108,6 +108,7 @@ export class Dashboard1Component implements OnInit {
             } else {
                 this.sites = res
                 this.selectedSites = { id: res[0]?.id, name: res[0]?.name }
+                this.id = res[0]?.id;
             }
         });
 

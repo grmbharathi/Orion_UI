@@ -8,13 +8,13 @@ import { AppConfigService } from '../app-config.service';
   providedIn: 'root'
 })
 export class UserService {
-  public resourceUrl = this.configService.SERVER_API_URL + '/admin/users';
+  public resourceUrl = this.configService.SERVER_API_URL;
 
   constructor(private http: HttpClient,
     private configService:AppConfigService
     ) { }
   public fetchMyProfile(): Observable<User> {
-    return this.http.get<User>(this.resourceUrl + "/me/")
+    return this.http.get<User>(this.resourceUrl + "/users/details")
   }
 }
 

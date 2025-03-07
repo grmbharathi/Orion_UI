@@ -15,9 +15,9 @@ import {DashboardService} from 'src/app/dashboard/dashboard.service';
 })
 export class Dashboard1Component implements OnInit {
 
-    public sites: Array<{ id: string, name: string }> = [{ id: '', name: 'All'}];
+    public sites: Array<{ id: string, name: string }> = [];
     public id!: string;
-    public selectedSites: {id:string, name: string} = { id: '', name: 'All'}
+    public selectedSites: { id: string, name: string } = { id: '', name: '' }
 
     public contractors: Array<{ id: string, name: string }> = [
         {id: "1", name: "NMC"}
@@ -101,7 +101,14 @@ export class Dashboard1Component implements OnInit {
         this.maxDate = moment().toDate();
 
         this.dashboardService.getSitesData().pipe(take(1)).subscribe(res => {
-          this.sites.push(...res);
+            if(res.length > 1) {
+                this.sites = [{ id: '', name: 'All'}]
+                this.selectedSites = { id: '', name: 'All' }
+                this.sites.push(...res);
+            } else {
+                this.sites = res
+                this.selectedSites = { id: res[0]?.id, name: res[0]?.name }
+            }
         });
 
         const res: any = await this.dashboardService.getStationsData().pipe(take(1)).toPromise();

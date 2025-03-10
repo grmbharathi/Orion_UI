@@ -4,6 +4,15 @@
         <div class="detail-view">
             <div class="wrap">
                 <div class="form-input-box" style="flex: auto;">
+                    <kendo-label text="Sites:" class="form-kendo-label"></kendo-label>
+                    <kendo-dropdownlist class="form-field" [data]="sitesData"
+                                        [valueField]="'id'"
+                                        [textField]="'name'"
+                                        [filterable]="false"
+                                        formControlName="sites" >
+                    </kendo-dropdownlist>
+                </div>
+                <div class="form-input-box" style="flex: auto;">
                     <kendo-label text="Bowser:" class="form-kendo-label"></kendo-label>
                     <kendo-dropdownlist class="form-field" [data]="stationData"
                         [valueField]="'id'"

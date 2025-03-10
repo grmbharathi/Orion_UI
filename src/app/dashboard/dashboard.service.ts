@@ -26,7 +26,7 @@ export class DashboardService {
 
   public sizeForExcelExport = this.configService.sizeForExport;
 
-  getAllTransactions(stationNumber:any,terminalNumber:any,fromDate: any, toDate: any,query: string, size: any, page: any, sort: SortDescriptor[], filters: Array<SearchQueryParam>) {
+  getAllTransactions(siteInputId: string, stationNumber:any,terminalNumber:any,fromDate: any, toDate: any,query: string, size: any, page: any, sort: SortDescriptor[], filters: Array<SearchQueryParam>) {
     console.log(sort);
     let apiParams: HttpParams = new HttpParams();
     apiParams = apiParams.set("size", size);
@@ -38,6 +38,10 @@ export class DashboardService {
       apiParams = apiParams.set(f.queryKey, f.queryValue);
     })
 
+    let siteId = ''
+    if (siteInputId) {
+      siteId = '&siteId.eq=' + siteInputId;
+    }
     let station = '';
     if (stationNumber) {
       station = '&stationNumber.eq=' + stationNumber;
@@ -51,6 +55,7 @@ export class DashboardService {
     return this.http.get<any>
       (this.configService.SERVER_API_URL + '/dashboards/all-transactions?fromDate=' + fromDate
        + '&toDate=' + toDate
+       + siteId
        + station
        + terminal
        + '&query=' + query, { params: apiParams })

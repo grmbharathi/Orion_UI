@@ -21,6 +21,7 @@ import { NotificationService } from '@progress/kendo-angular-notification';
 })
 export class AllTransactionsComponent2 implements OnInit {
 
+  selectedSite: any;
   selectedStation: any;
   selectedTerminal: any;
   public product: any[] = [];
@@ -33,9 +34,11 @@ export class AllTransactionsComponent2 implements OnInit {
   public loading: boolean = false;
   public query:any = '';
   public expandedState = false;
+  public sitesData: any;
   public stationData: any;
   public terminalData:any;
 
+  siteId: any;
   stationNumber:any;
   terminalNumber:any;
 
@@ -79,6 +82,7 @@ export class AllTransactionsComponent2 implements OnInit {
   ]);
 
   public form: FormGroup = new FormGroup({
+    sites: new FormControl({ 'id': "", "name": "All"}, []),
     station: new FormControl({ 'id': "All", "name": "All" }, []),
     terminal: new FormControl({ 'id': "All", "description": "All" }, []),
     fromDate: new FormControl(this.fromDateValue, []),
@@ -129,10 +133,23 @@ export class AllTransactionsComponent2 implements OnInit {
     }
 
   async ngOnInit() {
+    this.dashboardService.getSitesData().pipe(take(1)).subscribe(res => {
+      console.log("Sites:", res);
+      if(res.length > 1) {
+        this.sitesData = [{ id: '', name: 'All'}]
+        this.selectedSite = { id: '', name: 'All' }
+        this.sitesData.push(...res);
+      } else {
+        this.sitesData = res
+        this.sitesData = { id: res[0]?.id, name: res[0]?.name}
+        this.siteId = res[0]?.id;
+      }
+    });
+
     const res:any = await this.dashboardService.getStationsData().pipe(take(1)).toPromise();
     //.subscribe(res => {
       this.stationData = res["content"];
-      this.stationData = [...[{ 'id': "All", "name": "All", "number":'' }, ...this.stationData]];
+      this.stationData = [...[{ 'id': "All", "name": "All" }, ...this.stationData]];
     //}, err => { });
 
     this.fromDate = formatDate(this.fromDateValue, 'yyyy-MM-dd', 'en_US');
@@ -147,6 +164,7 @@ export class AllTransactionsComponent2 implements OnInit {
   onFilterValuesChange(formData:any){
     const v = {
       cardType: formData['cardType']['id'],
+      sites: formData['sites']['id'],
       station: formData['station']['number'],
       materials: formData['materials'],
       equipTypes: formData['equipTypes'],
@@ -167,6 +185,15 @@ export class AllTransactionsComponent2 implements OnInit {
         if(params.has('from') && params.has('to')){
           formData['fromDate']  = new Date(params.get('from') as string)//moment(params.get('from')).toDate()
           formData['toDate'] = new Date(params.get('to') as string)
+        }
+
+        if(params.has('site')){
+          const values = params.get('site') as string;
+          if(values.trim().length===0){
+            formData['sites'] = {id:'', name:"All"};
+          } else {
+            formData['sites'] = this.sitesData.find((item:any)=>{ return item.id === values.trim()});
+          }
         }
 
         if(params.has('station')){
@@ -227,7 +254,7 @@ export class AllTransactionsComponent2 implements OnInit {
   private loadAllTransactions(query:any,size: any, page: any, sort: any, filter: any): void {
     this.loading = true;
     this.dashboardService
-      .getAllTransactions(this.stationNumber,
+      .getAllTransactions(this.siteId, this.stationNumber,
           this.terminalNumber,
           this.fromDate,
           this.toDate,
@@ -260,6 +287,7 @@ export class AllTransactionsComponent2 implements OnInit {
     let data = this.form.getRawValue();
     this.fromDate = formatDate(data.fromDate, 'yyyy-MM-dd', 'en_US');
     this.toDate = formatDate(data.toDate, 'yyyy-MM-dd', 'en_US');
+    this.siteId = data['sites']?.id;
     this.stationNumber = data['station']?.number;
     this.terminalNumber = '';
     const filter:CompositeFilterDescriptor = this.filter || { logic: "and", filters: [] };
@@ -274,6 +302,7 @@ export class AllTransactionsComponent2 implements OnInit {
     }
 
     return  this.dashboardService.getAllTransactions(
+        this.siteId,
       this.stationNumber,
       this.terminalNumber,
       this.fromDate,
@@ -308,9 +337,9 @@ export class AllTransactionsComponent2 implements OnInit {
 
     this.fromDate = new Date(this.date.getFullYear(), this.date.getMonth(), 1);
     this.toDate = new Date(this.date.getFullYear(), this.date.getMonth() + 1, 0);
-
     this.form.controls['fromDate'].setValue(this.fromDate);
     this.form.controls['toDate'].setValue(this.toDate);
+    this.form.controls['sites'].setValue({ 'id': "", "name": "All" });
     this.form.controls['station'].setValue({ 'id': "All", "name": "All" });
     this.form.controls['terminal'].setValue({ 'id': "All", "description": "All" });
   }
@@ -361,8 +390,7 @@ export class AllTransactionsComponent2 implements OnInit {
         type: { style: 'error', icon: true }
       });
       return;
-    }
-    else if (futureDate <= endDate) {
+    } else if (futureDate <= endDate) {
       this.notificationService.show({
         content: 'Dates should not be in future',
         hideAfter: 1500,
@@ -376,7 +404,7 @@ export class AllTransactionsComponent2 implements OnInit {
 
     this.fromDate = formatDate(data.fromDate, 'yyyy-MM-dd', 'en_US');
     this.toDate = formatDate(data.toDate, 'yyyy-MM-dd', 'en_US');
-
+    this.siteId = data['sites']?.id;
     this.stationNumber = data['station']?.number;
     this.terminalNumber = '';
     const filter:CompositeFilterDescriptor = this.filter || { logic: "and", filters: [] };

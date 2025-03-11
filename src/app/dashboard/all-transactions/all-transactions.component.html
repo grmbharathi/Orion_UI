@@ -78,15 +78,6 @@
         <ng-template kendoGridToolbarTemplate>
             <div class="k-textbox k-grid-search k-display-flex "
             style="width:100%; display: flex; flex-flow: row;justify-content: right;align-items: center; text-align: right;">
-                <!-- <span style="display: flex;">
-                    <span class="k-input-icon">
-                        <span class="k-icon k-i-search"></span>
-                        <i class="fa fa-angle-double-up"></i>
-                    </span>
-                    <kendo-textbox autocomplete="off" #txtSearchStringInput placeholder="Search..." title="Search..."
-                        class="search-input txtSearchString">
-                    </kendo-textbox>
-                </span> -->
                 <button style="margin-right: 20px;" type="button" kendoGridExcelCommand icon="file-excel">
                     Export to Excel
                 </button>
@@ -120,19 +111,6 @@
          </ng-template>
         </kendo-grid-column>
 
-        <!--
-        <kendo-grid-column field="transactionId" title="Transaction Id" [width]="80">
-            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
-                let-filterService="filterService">
-                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
-                [filterService]="filterService" operator="startswith">
-                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
-                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
-                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
-                </kendo-grid-string-filter-menu>
-            </ng-template>
-        </kendo-grid-column>
-        -->
         <kendo-grid-column field="number" title="Transaction #" [width]="80">
             <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
                 let-filterService="filterService">
@@ -160,20 +138,8 @@
                 </kendo-grid-string-filter-menu>
             </ng-template>
         </kendo-grid-column>
-        <!--
-        <kendo-grid-column field="siteName" title="Site Name" [width]="150">
-            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
-                let-filterService="filterService">
-                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
-                [filterService]="filterService" operator="startswith">
-                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
-                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
-                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
-                </kendo-grid-string-filter-menu>
-            </ng-template>
-        </kendo-grid-column>
-        -->
-        <kendo-grid-column field="stationName" title="Bowser Name" [width]="80">
+
+        <kendo-grid-column field="stationName" title="Station Name" [width]="80">
             <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
                 let-filterService="filterService">
                 <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
@@ -189,19 +155,7 @@
         </kendo-grid-column>
         <kendo-grid-column field="equipmentType" title="Equipment Type" [width]="80">
         </kendo-grid-column>
-        <!--
-        <kendo-grid-column field="terminalName" title="Terminal Name" [width]="80">
-            <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
-                let-filterService="filterService">
-                <kendo-grid-string-filter-menu [column]="column" [filter]="filter" [extra]="false"
-                [filterService]="filterService" operator="startswith">
-                    <kendo-filter-eq-operator></kendo-filter-eq-operator>
-                    <kendo-filter-neq-operator></kendo-filter-neq-operator>
-                    <kendo-filter-contains-operator></kendo-filter-contains-operator>
-                </kendo-grid-string-filter-menu>
-            </ng-template>
-        </kendo-grid-column>
-        -->
+
         <kendo-grid-column field="vehicleName" title="Vehicle Name" [width]="80">
             <ng-template kendoGridFilterMenuTemplate let-filter let-column="column"
                 let-filterService="filterService">

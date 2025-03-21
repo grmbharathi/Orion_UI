@@ -2,8 +2,15 @@
     <div class="dashboard-filter-container ">
         <kendo-formfield style="width: 15%;">
             <kendo-label text="Site:">
-                <kendo-multiselect [data]="sites" [textField]="'name'" [valueField]="'id'"
-                                   [(ngModel)]="selectedSites"></kendo-multiselect>
+                <kendo-dropdownlist
+                        [data]="sites"
+                        [textField]="'name'"
+                        [valueField]="'id'"
+                        [filterable]="false"
+                        [ngModel]="selectedSites"
+                        (valueChange)="onSitesSelectionChange($event)"
+                >
+                </kendo-dropdownlist>
             </kendo-label>
         </kendo-formfield>
         <kendo-formfield style="width: 40%;">
@@ -44,7 +51,8 @@
         <kendo-tilelayout-item [col]="1" [row]="1" [colSpan]="3" [rowSpan]="5">
             <kendo-tilelayout-item-body>
                 <app-equipment-type-monthly-widget
-                        [id]=undefined [fromDate]="fromDate"
+                        [id]="id"
+                        [fromDate]="fromDate"
                         [toDate]="toDate"
                         [stations]="selectedStations"
                         [equipmentTypes]="selectedEquipmentTypes"
@@ -53,7 +61,7 @@
         </kendo-tilelayout-item>
         <kendo-tilelayout-item [col]="4" [row]="1" [colSpan]="5" [rowSpan]="5">
             <kendo-tilelayout-item-body>
-                <app-assets-rank-widget [id]=undefined
+                <app-assets-rank-widget [id]="id"
                                         [fromDate]="fromDate"
                                         [toDate]="toDate"
                                         [stations]="selectedStations"

@@ -75,8 +75,7 @@ export class Dashboard1Component implements OnInit {
     public selectedStations: Array<any> = [];
     public selectedEquipmentTypes: Array<string> = [];
 
-    public selectedMaterials: Array<string> = ["Coal", "OB",
-        "Auxiliary"]
+    public selectedMaterials: Array<string> = []
 
     public maxDate!: Date;
 
@@ -154,14 +153,12 @@ export class Dashboard1Component implements OnInit {
                 if (params.has('materials')) {
                     const values = params.get('materials') as string;
                     if (values.trim().length === 0) {
-                        this.selectedMaterials = ["Coal", "OB",
-                            "Auxiliary"];
+                        this.selectedMaterials = ['All'];
                     } else {
                         this.selectedMaterials = values.split(',');
                     }
                 } else {
-                    this.selectedMaterials = ["Coal", "OB",
-                        "Auxiliary"];
+                    this.selectedMaterials = ['All'];
                 }
 
                 if (params.has('contrators')) {

@@ -39,7 +39,7 @@ export class EquipmentTypeMonthlyWidgetComponent implements OnInit {
 
    fetchData(siteId:any,fromDate:any, toDate:any){
     this.dashboardService.fetchMonthlyTopAssetConsumption(
-      siteId?siteId:'',
+      siteId ? siteId:'',
       this.stations,
       this.equipmentTypes,
       this.materials,

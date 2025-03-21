@@ -14,14 +14,12 @@ import { DashboardService } from 'src/app/dashboard/dashboard.service';
 })
 export class Dashboard2Component implements OnInit {
 
-  public sites: Array<{id:string, name:string}> = [
-    {id: "", name: "All"},
-    {id: "1", name: "Suliyari"}
-  ];
+  public sites: Array<{ id: string, name: string }> = [];
+  public id!: string;
+  public selectedSites: { id: string, name: string } = { id: '', name: '' }
   public contractors: Array<{id:string, name:string}> = [
     {id: "1", name: "NMC"}
   ];
-  public selectedSites: any = [{id: "1", name: "Suliyari"}];
 
   public selectedContractors: any = [{id: "1", name: "NMC"}];
   public materialTypes: Array<string> = [
@@ -40,22 +38,6 @@ export class Dashboard2Component implements OnInit {
   @ViewChild('stationsSelectField')
   stationsSelectField!: MultiSelectComponent;
 
-  // public equipmentTypes: Array<string> = _.sortBy([
-  //   "All",
-  //   "Tipper", 
-  //   "Excavator",
-  //   "Loader",
-  //   "Dozer",
-  //   "Drill",
-  //   "Grader",
-  //   "Water Sprinkler",
-  //   "Surface Miner",
-  //   "Diesel Tanker",
-  //   "DG",
-  //   "Maintenance Van",
-  //   "Light Tower",
-  //   "Water Pump"
-  // ]);
 
   public stations: Array<{id:string, name:string, number:string}> = [
     {id: "", name: "All", number:''}
@@ -63,8 +45,7 @@ export class Dashboard2Component implements OnInit {
   public selectedStations:any = [{ 'id': "All", "name": "All", "number":'' }];
   public selectedEquipmentTypes: Array<string> = []; 
 
-  public selectedMaterials: Array<string> = ["Coal", "OB", 
-  "Auxiliary"] 
+  public selectedMaterials: Array<string> = ['All']
   
   public maxDate!: Date;
 
@@ -84,6 +65,18 @@ export class Dashboard2Component implements OnInit {
 
     this.maxDate = moment().toDate();
 
+    this.dashboardService.getSitesData().pipe(take(1)).subscribe(res => {
+      if(res.length > 1) {
+        this.sites = [{ id: '', name: 'All'}]
+        this.selectedSites = { id: '', name: 'All' }
+        this.sites.push(...res);
+      } else {
+        this.sites = res
+        this.selectedSites = { id: res[0]?.id, name: res[0]?.name }
+        this.id = res[0]?.id;
+      }
+    });
+
     const res:any = await this.dashboardService.getStationsData().pipe(take(1)).toPromise();
     //.subscribe(res => {
       const stations = res["content"];
@@ -100,28 +93,16 @@ export class Dashboard2Component implements OnInit {
           this.fromDate = this.range.start;
           this.toDate = this.range.end;
         }
-        // if(params.has('equipmentTypes')){
-        //   const values = params.get('equipmentTypes') as string;
-        //   if(values.trim().length===0){
-        //     this.selectedEquipmentTypes = ["All"];
-        //   } else {
-        //     this.selectedEquipmentTypes = values.split(',');
-        //   }
-        // } else {
-        //   this.selectedEquipmentTypes = ["All"];
-        // }
 
         if(params.has('materials')){
           const values = params.get('materials') as string;
           if(values.trim().length===0){
-            this.selectedMaterials = ["Coal", "OB", 
-            "Auxiliary"] ;
+            this.selectedMaterials = ['All'] ;
           } else {
             this.selectedMaterials = values.split(',');
           }
         } else {
-          this.selectedMaterials = ["Coal", "OB", 
-          "Auxiliary"] ;
+          this.selectedMaterials = ['All'] ;
         }
         if(params.has('stations')){
           const values = params.get('stations') as string;
@@ -140,20 +121,15 @@ export class Dashboard2Component implements OnInit {
     );
   }
 
+  public onSitesSelectionChange(site: any): void {
+    this.selectedSites = site;
+    this.id = site?.id;
+    this.router.navigate(['/dashboard'], { queryParams: {siteId: site.id },
+      queryParamsHandling: 'merge'
+    });
+  }
+
   ngAfterViewInit() {
-    // if(this.equipTypes){
-    //   this.equipTypes.valueChange.asObservable().pipe(
-    //     debounceTime(500), distinctUntilChanged()
-    //   ).subscribe((e)=>{
-    //     console.log(e);
-    //     const selected = e.includes('All')? 'All' : e.join(",");
-
-    //       this.router.navigate(['/dashboard'], { queryParams: 
-    //         { equipmentTypes: selected},  
-    //       queryParamsHandling: 'merge' });
-
-    //   })
-    // }
 
     if(this.materials){
       this.materials.valueChange.asObservable().pipe(

@@ -177,3 +177,7 @@ span.k-input-icon {
 k-drawer-wrapper {
   height: calc(100vh - 65px);
 }
+
+.k-tilelayout-item {
+  z-index: auto !important;
+}

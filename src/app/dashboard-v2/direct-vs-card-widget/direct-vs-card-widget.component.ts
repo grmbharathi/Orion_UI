@@ -91,11 +91,12 @@ export class DirectVsCardWidgetComponent implements OnInit {
             this.direct = { ...direct, ...{ value1: (parseFloat(direct?.value1||0) / 1000).toFixed(2) } }
           } else {
             this.direct = { ...direct, ...{ value1:0 } }
-
           }
+
           const card = find(this.data, (item: any) => {
             return item.label === '1'
           });
+
           this.card = { ...card, ...{ value1: (parseFloat(card?.value1||0) / 1000).toFixed(2) } }
         });
       });

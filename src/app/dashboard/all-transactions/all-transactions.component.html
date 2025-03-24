@@ -122,9 +122,9 @@
                 </kendo-grid-string-filter-menu>
             </ng-template>
         </kendo-grid-column>
-        <kendo-grid-column field="cardLayoutId" title="Card Type" [width]="80">
+        <kendo-grid-column field="cardLayout" title="Card Type" [width]="80">
             <ng-template  kendoGridCellTemplate let-dataItem>
-                {{ dataItem.cardLayoutId=='1'? 'RFID': 'Proximity' }}
+                {{ dataItem.cardLayout }}
             </ng-template>
         </kendo-grid-column>
         <kendo-grid-column field="tagNumber" title="RFID Tag Number" [width]="150">

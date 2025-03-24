@@ -319,7 +319,7 @@ export class AllTransactionsComponent2 implements OnInit {
                 item['month'] = formatDate(item.startDateTime, 'MM', 'en_US');
                 item['year'] = formatDate(item.startDateTime, 'yyyy', 'en_US');
                 item['quantity'] = parseFloat(item.quantity);
-                item['cardType'] = item.cardLayoutId=='1'? 'RFID': 'Proximity';
+                item['cardType'] = item.cardLayout;
                 return item;
               });
               return <GridDataResult>{

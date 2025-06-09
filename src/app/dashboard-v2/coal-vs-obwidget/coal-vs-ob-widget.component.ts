@@ -31,6 +31,7 @@ export class CoalVsOBWidgetComponent implements OnInit {
   public coal: any = { value1: 0 };
   public ob: any = { value1: 0 };
   public other: any = {value1:0};
+  public auxiliary: any = {value1:0};
 
   constructor(private dashboardService: DashboardService) { }
 
@@ -72,7 +73,12 @@ export class CoalVsOBWidgetComponent implements OnInit {
           });
           this.ob = { ...ob, ...{ value1: (parseFloat(ob?.value1||0) / 1000).toFixed(2) } }
 
-          const others = filter(this.data, (item)=>{ return item.label != 'Coal' && item.label != 'OB'})
+          const auxiliary = find(this.data, (item: any) => {
+            return item.label === 'Auxiliary'
+          });
+          this.auxiliary = { ...auxiliary, ...{ value1: (parseFloat(auxiliary?.value1||0) / 1000).toFixed(2) } }
+
+          const others = filter(this.data, (item)=>{ return item.label != 'Coal' && item.label != 'OB' && item.label != 'Auxiliary'})
           const othersValue = reduce(others, (sum, item)=>{ return sum + parseFloat(item?.value1||0)}, 0);
           this.other = {value1: (othersValue/1000).toFixed(2)};
         });

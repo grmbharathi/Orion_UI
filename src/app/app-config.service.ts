@@ -10,6 +10,7 @@ export class AppConfigService {
 
   public authCodeFlowConfig = {
     issuer: 'https://adani.develop.hectronic.cloud/auth/realms/adani-fms',
+    // issuer: 'http://localhost:8080/auth/realms/adani-fms', // for local keycloak server
     redirectUri: window.location.origin + this.CONTEXT,
     clientId: 'adani-fms',
     responseType: 'code',

@@ -1,8 +1,17 @@
 {
   "/api": {
-    "target": "http://13.201.142.236:8081/orion/api",
+    "target": "http://localhost:8081/orion/api",
     "secure": false,
     "logLevel": "debug",
-    "pathRewrite": {"^/api" : ""}
+    "pathRewrite": { "^/api": "" }
+  },
+  "/realms": {
+    "target": "http://localhost:8080",
+    "secure": false,
+    "logLevel": "debug",
+    "changeOrigin": true
   }
 }
+
+
+

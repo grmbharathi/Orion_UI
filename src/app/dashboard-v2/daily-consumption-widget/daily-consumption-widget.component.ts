@@ -51,7 +51,7 @@ export class DailyConsumptionWidgetComponent implements OnInit {
   }
 
   ngOnChanges(changes: SimpleChange) {
-      // this.fetchNavData();
+      this.fetchNavData();
       this.fetchData(this.id, this.fromDate, this.toDate);
   }
   

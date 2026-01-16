@@ -50,7 +50,7 @@ export class DieselConsumptionBowserWidgetComponent implements OnInit {
   valueAxisLabel(e:any) {
     if(e.index%2===1) return "";
     const decimals =e.value>10000||e.value==0? 0: 2
-    return (e.value/1000).toFixed(decimals) +"";
+    return (e.value/1000).toFixed(0) +"";
 
   };
 

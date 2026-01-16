@@ -286,7 +286,8 @@ export class AllTransactionsComponent2 implements OnInit {
 
     let data = this.form.getRawValue();
     this.fromDate = formatDate(data.fromDate, 'yyyy-MM-dd', 'en_US');
-    this.toDate = formatDate(data.toDate, 'yyyy-MM-dd', 'en_US');
+    // this.toDate = formatDate(data.toDate, 'yyyy-MM-dd', 'en_US');
+      this.toDate = moment(data.toDate).endOf('day').format('YYYY-MM-DDTHH:mm:ss');
     this.siteId = data['sites']?.id;
     this.stationNumber = data['station']?.number;
     this.terminalNumber = '';
@@ -403,7 +404,8 @@ export class AllTransactionsComponent2 implements OnInit {
 
 
     this.fromDate = formatDate(data.fromDate, 'yyyy-MM-dd', 'en_US');
-    this.toDate = formatDate(data.toDate, 'yyyy-MM-dd', 'en_US');
+    // this.toDate = formatDate(data.toDate, 'yyyy-MM-dd', 'en_US');
+      this.toDate = moment(data.toDate).endOf('day').format('YYYY-MM-DDTHH:mm:ss');
     this.siteId = data['sites']?.id;
     this.stationNumber = data['station']?.number;
     this.terminalNumber = '';

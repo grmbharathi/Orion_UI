@@ -12,15 +12,15 @@
     <kendo-chart-legend [visible]="false" position="bottom" orientation="horizontal">
     </kendo-chart-legend>
 
-    <kendo-chart-category-axis>
-    <kendo-chart-category-axis-item
-      [categories]="categories" [majorGridLines]="{visible:false}">
+<!--    <kendo-chart-category-axis>-->
+<!--    <kendo-chart-category-axis-item-->
+<!--      [categories]="categories" [majorGridLines]="{visible:false}">-->
 
-      <kendo-chart-category-axis-item-labels >
-      </kendo-chart-category-axis-item-labels>
+<!--      <kendo-chart-category-axis-item-labels >-->
+<!--      </kendo-chart-category-axis-item-labels>-->
 
-    </kendo-chart-category-axis-item>
-    </kendo-chart-category-axis>
+<!--    </kendo-chart-category-axis-item>-->
+<!--    </kendo-chart-category-axis>-->
     <kendo-chart-value-axis>
       <kendo-chart-value-axis-item >
         <kendo-chart-value-axis-item-labels [content]="valueAxisLabel"></kendo-chart-value-axis-item-labels>
@@ -34,7 +34,7 @@
         [data]='data'
          
         >
-        <kendo-chart-series-item-labels [visible]="true" 
+        <kendo-chart-series-item-labels [visible]="false"
         position="insideEnd"
         [content]="seriesLabel"></kendo-chart-series-item-labels>
       </kendo-chart-series-item>

@@ -37,6 +37,8 @@ export class AppComponent {
 
         this.oauthService.loadDiscoveryDocumentAndTryLogin().then(() => {
             if(this.oauthService.hasValidAccessToken()) {
+                console.log("User is authenticated ✅");
+                console.log("Access Token:", this.oauthService.getAccessToken());
                 console.log("User is authenticated, loading profile...")
                 this.oauthService.setupAutomaticSilentRefresh();
                 this.loadUserProfile();
@@ -50,8 +52,10 @@ export class AppComponent {
     }
 
     loadUserProfile() {
+        console.log("Calling fetchMyProfile()...");
         this.userService.fetchMyProfile().subscribe(
             (user:User)=>{
+                console.log("Profile fetched successfully:", user);
                 this.user=user;
                 this.user.menu.forEach(menuItem=>{
                     menuItem.selected = false;
@@ -68,6 +72,9 @@ export class AppComponent {
                 if(this.router.url === '/') {
                     this.router.navigate(['/dashboard']);
                 }
+            },
+            err => {
+                console.error("Error fetching profile from backend:", err);
             }
         )
     }
